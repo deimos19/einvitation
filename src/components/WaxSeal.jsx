@@ -2,11 +2,10 @@ import React from "react";
 import { motion } from "framer-motion";
 
 /**
- * Handcrafted burgundy wax seal with organic poured edges, antique gold rim,
- * couple initials stamp, and crack/break animation state.
+ * Olive-green poured wax seal embossed with two intertwined antique-gold hearts,
+ * matching the luxury splash screen reference.
  */
 export function WaxSeal({
-  initials = "A & S",
   isCracking = false,
   isBroken = false,
   onClick,
@@ -17,139 +16,142 @@ export function WaxSeal({
       type="button"
       onClick={onClick}
       disabled={isCracking || isBroken}
-      aria-label="Tap the burgundy wax seal to open the wedding invitation"
+      aria-label="Tap the olive wax seal to open the wedding invitation"
       initial={{ scale: 1, opacity: 1 }}
       animate={
         isBroken
-          ? { scale: 0.78, opacity: 0, y: 12 }
+          ? { scale: 0.78, opacity: 0, y: 8 }
           : isCracking
-          ? { scale: [1, 1.06, 0.98], rotate: [0, -2, 2, 0] }
+          ? { scale: [1, 1.07, 0.97], rotate: [0, -2, 2, 0] }
           : { scale: 1, opacity: 1 }
       }
-      whileHover={!isCracking && !isBroken && !reducedMotion ? { scale: 1.06 } : undefined}
+      whileHover={!isCracking && !isBroken && !reducedMotion ? { scale: 1.05 } : undefined}
       whileTap={!isCracking && !isBroken ? { scale: 0.94 } : undefined}
-      transition={{ duration: reducedMotion ? 0.2 : 0.45, ease: "easeOut" }}
-      className="group relative flex h-24 w-24 sm:h-28 sm:w-28 items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F5EFE2] touch-manipulation select-none"
+      transition={{ duration: reducedMotion ? 0.2 : 0.4, ease: "easeOut" }}
+      className="group relative flex h-28 w-28 sm:h-32 sm:w-32 items-center justify-center rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57] focus-visible:ring-offset-4 focus-visible:ring-offset-[#EDE6D6] touch-manipulation select-none"
     >
-      {/* Subtle pulsing antique gold aura highlight */}
+      {/* Subtle pulsing warm highlight aura */}
       {!reducedMotion && !isCracking && !isBroken && (
         <motion.span
           aria-hidden="true"
-          animate={{ scale: [1, 1.18, 1], opacity: [0.35, 0.7, 0.35] }}
-          transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute inset-1 rounded-full bg-radial from-[#B08D57]/45 via-[#7B263A]/20 to-transparent blur-md"
+          animate={{ scale: [1, 1.14, 1], opacity: [0.22, 0.48, 0.22] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-1 rounded-full bg-radial from-[#96A85C]/40 via-[#556B2F]/15 to-transparent blur-md"
         />
       )}
 
-      {/* Layered realistic poured wax SVG */}
       <svg
-        viewBox="0 0 120 120"
-        className="h-full w-full drop-shadow-[0_10px_18px_rgba(48,35,33,0.42)]"
+        viewBox="0 0 130 130"
+        className="h-full w-full drop-shadow-[0_12px_18px_rgba(48,35,33,0.34)]"
         aria-hidden="true"
       >
         <defs>
-          <radialGradient id="waxOuterGrad" cx="38%" cy="32%" r="68%">
-            <stop offset="0%" stopColor="#A23952" />
-            <stop offset="45%" stopColor="#7B263A" />
-            <stop offset="85%" stopColor="#581625" />
-            <stop offset="100%" stopColor="#3E0D18" />
+          {/* Realistic Olive-Green Sealing Wax Gradients */}
+          <radialGradient id="oliveWaxOuter" cx="35%" cy="30%" r="72%">
+            <stop offset="0%" stopColor="#7E9244" />
+            <stop offset="42%" stopColor="#5D712D" />
+            <stop offset="82%" stopColor="#43541D" />
+            <stop offset="100%" stopColor="#2F3C13" />
           </radialGradient>
 
-          <radialGradient id="waxInnerWell" cx="60%" cy="62%" r="65%">
-            <stop offset="0%" stopColor="#892B41" />
-            <stop offset="65%" stopColor="#691D2E" />
-            <stop offset="100%" stopColor="#4B121F" />
+          <radialGradient id="oliveWaxWell" cx="62%" cy="64%" r="68%">
+            <stop offset="0%" stopColor="#657A32" />
+            <stop offset="68%" stopColor="#4A5B22" />
+            <stop offset="100%" stopColor="#354316" />
           </radialGradient>
 
-          <linearGradient id="goldStampGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#E6CE9A" />
-            <stop offset="45%" stopColor="#B08D57" />
-            <stop offset="100%" stopColor="#7C5D2E" />
+          <linearGradient id="goldHeartsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F1DCAA" />
+            <stop offset="42%" stopColor="#C7A366" />
+            <stop offset="75%" stopColor="#9A763B" />
+            <stop offset="100%" stopColor="#DEC084" />
           </linearGradient>
+
+          <filter id="heartBevel" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="1.2" floodColor="#1E270A" floodOpacity="0.65" />
+          </filter>
         </defs>
 
-        {/* Organic imperfect wax puddle rim */}
+        {/* Organic scalloped poured olive wax rim */}
         <path
-          d="M60 4 C72 3, 84 8, 94 15 C103 22, 112 33, 114 46 C117 59, 115 73, 108 85 C102 96, 91 107, 78 112 C66 117, 51 117, 39 111 C27 106, 15 96, 10 83 C4 70, 4 55, 8 42 C13 29, 22 18, 34 11 C43 6, 51 5, 60 4 Z"
-          fill="url(#waxOuterGrad)"
+          d="M65 5 C77 4, 88 9, 98 16 C108 22, 117 33, 121 46 C125 58, 123 73, 118 85 C113 97, 102 109, 90 116 C78 122, 62 125, 49 120 C36 115, 22 106, 14 93 C7 80, 6 64, 9 50 C12 36, 21 22, 33 14 C44 7, 54 6, 65 5 Z"
+          fill="url(#oliveWaxOuter)"
         />
 
-        {/* Specular wax rim sheen */}
+        {/* Soft wax rim specular highlights */}
         <path
-          d="M24 32 C34 17, 52 11, 70 13"
-          stroke="#D79CA8"
+          d="M25 36 C36 19, 55 12, 76 14"
+          stroke="#B5C67E"
+          strokeOpacity="0.4"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <path
+          d="M98 98 C108 87, 114 72, 113 56"
+          stroke="#25300D"
           strokeOpacity="0.35"
-          strokeWidth="2.5"
+          strokeWidth="2"
           strokeLinecap="round"
           fill="none"
         />
 
-        {/* Stamped inner recessed medallion */}
+        {/* Recessed stamped circular impression */}
         <circle
-          cx="60"
-          cy="60"
+          cx="65"
+          cy="65"
+          r="41"
+          fill="url(#oliveWaxWell)"
+          stroke="#364417"
+          strokeWidth="2.2"
+        />
+        <circle
+          cx="65"
+          cy="65"
           r="39"
-          fill="url(#waxInnerWell)"
-          stroke="#46101C"
-          strokeWidth="2"
-        />
-
-        {/* Fine antique gold embossed ring */}
-        <circle
-          cx="60"
-          cy="60"
-          r="35.5"
           fill="none"
-          stroke="url(#goldStampGrad)"
-          strokeWidth="1.2"
-          strokeOpacity="0.85"
-        />
-        <circle
-          cx="60"
-          cy="60"
-          r="31"
-          fill="none"
-          stroke="url(#goldStampGrad)"
-          strokeWidth="0.6"
-          strokeDasharray="2.5 2.5"
-          strokeOpacity="0.7"
+          stroke="#8FA452"
+          strokeOpacity="0.28"
+          strokeWidth="0.9"
         />
 
-        {/* Tiny 8-point crest at top */}
-        <path
-          d="M60 27 L61.5 30.5 L65 32 L61.5 33.5 L60 37 L58.5 33.5 L55 32 L58.5 30.5 Z"
-          fill="url(#goldStampGrad)"
-          opacity="0.88"
-        />
+        {/* Two Intertwined Antique-Gold Hearts */}
+        <g filter="url(#heartBevel)">
+          {/* Left Heart */}
+          <path
+            d="M54 78 C43 70, 35 61, 35 51 C35 44, 41 39, 47.5 39 C51.5 39, 55 41.5, 57 45 C59 41.5, 62.5 39, 66.5 39 C73 39, 78.5 44, 78.5 51 C78.5 61, 69 70, 56.5 79 Z"
+            fill="none"
+            stroke="url(#goldHeartsGrad)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Right Heart (intertwined slightly lower-right) */}
+          <path
+            d="M73.5 85 C63 77, 55 68, 55 58 C55 51.5, 60.5 46.5, 66.5 46.5 C70.5 46.5, 74 49, 76 52.5 C78 49, 81.5 46.5, 85.5 46.5 C92 46.5, 97 51.5, 97 58 C97 68, 88 77, 75.5 86 Z"
+            fill="none"
+            stroke="url(#goldHeartsGrad)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
 
-        {/* Fracture cracks when clicked */}
+        {/* Subtle fracture crack lines when tapped */}
         {isCracking && (
           <g
             stroke="#F5EFE2"
-            strokeOpacity="0.75"
+            strokeOpacity="0.7"
             strokeWidth="1.4"
             strokeLinecap="round"
             fill="none"
           >
-            <path d="M60 18 L57 42 L48 56 L36 74 L24 92" />
-            <path d="M57 42 L72 55 L86 68 L100 76" />
-            <path d="M48 56 L62 72 L58 96" />
+            <path d="M65 20 L62 46 L52 62 L38 82 L26 100" />
+            <path d="M62 46 L78 60 L94 74 L108 82" />
+            <path d="M52 62 L68 78 L64 104" />
           </g>
         )}
       </svg>
-
-      {/* Couple Initials Embossed in Antique Gold */}
-      <span
-        className="pointer-events-none absolute inset-0 flex items-center justify-center font-serif text-lg sm:text-xl font-semibold tracking-wider gold-foil-text drop-shadow-[0_1px_1px_rgba(35,8,14,0.85)] pt-1"
-      >
-        {initials}
-      </span>
-
-      {/* Hover shimmer glint */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-full bg-gradient-to-tr from-transparent via-white/15 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
     </motion.button>
   );
 }

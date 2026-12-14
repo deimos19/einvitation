@@ -1,404 +1,441 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Sparkles, ChevronRight } from "lucide-react";
-import { weddingConfig } from "../config/weddingConfig";
+import { ChevronUp } from "lucide-react";
 import { WaxSeal } from "./WaxSeal";
-import { InvitationLetter } from "./InvitationLetter";
+import { HeroSection } from "./HeroSection";
 
 /**
- * Full-screen interactive sealed envelope opening sequence.
- * Stages: "sealed" -> "cracking" -> "opening" -> "sliding" -> "expanding" -> calls onOpenComplete()
+ * Reusable vector letterpress blind-embossed botanical vine motif.
+ * Renders subtle light-and-shadow relief so flowers & leaves look pressed into ivory paper.
+ */
+function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
+  if (variant === "corner") {
+    return (
+      <svg
+        viewBox="0 0 180 260"
+        fill="none"
+        aria-hidden="true"
+        className={`pointer-events-none select-none ${className}`}
+      >
+        <defs>
+          <filter id="debossReliefCorner" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="-0.8" dy="-0.8" stdDeviation="0.6" floodColor="#FFFFFF" floodOpacity="0.85" />
+            <feDropShadow dx="1" dy="1.2" stdDeviation="0.9" floodColor="#B5A78D" floodOpacity="0.55" />
+          </filter>
+        </defs>
+        <g filter="url(#debossReliefCorner)" stroke="#E3DAC7" fill="#EDE7D9">
+          {/* Graceful curving main stem */}
+          <path d="M90 250 C78 195, 62 140, 42 75 C32 45, 22 25, 16 12" strokeWidth="1.6" fill="none" />
+          <path d="M68 175 C94 156, 114 134, 134 106" strokeWidth="1.2" fill="none" />
+          <path d="M52 115 C74 98, 92 78, 108 54" strokeWidth="1.1" fill="none" />
+
+          {/* Small leaves along stem */}
+          <path d="M74 205 C56 196, 46 184, 52 174 C64 176, 74 188, 74 205 Z" strokeWidth="0.9" />
+          <path d="M84 218 C102 208, 112 196, 106 186 C94 188, 84 200, 84 218 Z" strokeWidth="0.9" />
+          <path d="M58 140 C40 132, 30 120, 36 110 C48 112, 58 124, 58 140 Z" strokeWidth="0.9" />
+          <path d="M104 146 C122 142, 132 132, 128 122 C116 124, 106 132, 104 146 Z" strokeWidth="0.9" />
+          <path d="M40 82 C24 72, 18 60, 24 52 C35 55, 42 66, 40 82 Z" strokeWidth="0.9" />
+          <path d="M82 88 C98 84, 108 74, 104 64 C92 66, 84 76, 82 88 Z" strokeWidth="0.9" />
+
+          {/* 5-petal embossed blossoms */}
+          <g transform="translate(136,102)">
+            <circle cx="0" cy="-9" r="5.5" strokeWidth="0.9" />
+            <circle cx="8.5" cy="-3" r="5.5" strokeWidth="0.9" />
+            <circle cx="5.5" cy="7.5" r="5.5" strokeWidth="0.9" />
+            <circle cx="-5.5" cy="7.5" r="5.5" strokeWidth="0.9" />
+            <circle cx="-8.5" cy="-3" r="5.5" strokeWidth="0.9" />
+            <circle cx="0" cy="0" r="3" fill="#DDD2BC" strokeWidth="0.8" />
+          </g>
+          <g transform="translate(56,112) scale(0.82)">
+            <circle cx="0" cy="-9" r="5.5" strokeWidth="0.9" />
+            <circle cx="8.5" cy="-3" r="5.5" strokeWidth="0.9" />
+            <circle cx="5.5" cy="7.5" r="5.5" strokeWidth="0.9" />
+            <circle cx="-5.5" cy="7.5" r="5.5" strokeWidth="0.9" />
+            <circle cx="-8.5" cy="-3" r="5.5" strokeWidth="0.9" />
+            <circle cx="0" cy="0" r="3" fill="#DDD2BC" strokeWidth="0.8" />
+          </g>
+          <g transform="translate(22,22) scale(0.65)">
+            <circle cx="0" cy="-9" r="5.5" strokeWidth="0.9" />
+            <circle cx="8.5" cy="-3" r="5.5" strokeWidth="0.9" />
+            <circle cx="5.5" cy="7.5" r="5.5" strokeWidth="0.9" />
+            <circle cx="-5.5" cy="7.5" r="5.5" strokeWidth="0.9" />
+            <circle cx="-8.5" cy="-3" r="5.5" strokeWidth="0.9" />
+            <circle cx="0" cy="0" r="3" fill="#DDD2BC" strokeWidth="0.8" />
+          </g>
+        </g>
+      </svg>
+    );
+  }
+
+  // Tall vertical botanical vine for left & right envelope flaps
+  return (
+    <svg
+      viewBox="0 0 180 620"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none select-none ${className}`}
+    >
+      <defs>
+        <filter id="debossReliefTall" x="-15%" y="-10%" width="130%" height="120%">
+          <feDropShadow dx="-0.9" dy="-0.9" stdDeviation="0.7" floodColor="#FFFFFF" floodOpacity="0.88" />
+          <feDropShadow dx="1.1" dy="1.3" stdDeviation="1" floodColor="#B4A68B" floodOpacity="0.58" />
+        </filter>
+      </defs>
+      <g filter="url(#debossReliefTall)" stroke="#E3DAC7" fill="#EDE7D9">
+        {/* Main sweeping vertical stem */}
+        <path
+          d="M72 605 C64 520, 78 440, 68 355 C58 270, 76 190, 66 105 C60 65, 52 35, 42 14"
+          strokeWidth="1.7"
+          fill="none"
+        />
+        {/* Secondary offshoots */}
+        <path d="M68 485 C96 462, 118 432, 134 398" strokeWidth="1.2" fill="none" />
+        <path d="M68 355 C40 326, 26 296, 20 264" strokeWidth="1.2" fill="none" />
+        <path d="M68 232 C98 206, 118 176, 132 146" strokeWidth="1.15" fill="none" />
+        <path d="M66 125 C42 102, 28 80, 22 56" strokeWidth="1.1" fill="none" />
+
+        {/* Leaves along the vine */}
+        {[
+          { x: 58, y: 540, rot: -32 },
+          { x: 84, y: 515, rot: 36 },
+          { x: 102, y: 446, rot: 28 },
+          { x: 52, y: 420, rot: -38 },
+          { x: 34, y: 312, rot: -42 },
+          { x: 94, y: 316, rot: 34 },
+          { x: 102, y: 196, rot: 30 },
+          { x: 48, y: 175, rot: -36 },
+          { x: 36, y: 92, rot: -40 },
+          { x: 82, y: 74, rot: 32 },
+        ].map((leaf, i) => (
+          <path
+            key={i}
+            transform={`translate(${leaf.x},${leaf.y}) rotate(${leaf.rot})`}
+            d="M0 0 C-10 -12, -8 -28, 0 -36 C8 -28, 10 -12, 0 0 Z"
+            strokeWidth="0.95"
+          />
+        ))}
+
+        {/* Prominent 5-petal embossed flowers */}
+        {[
+          { x: 68, y: 342, s: 1.45 },
+          { x: 132, y: 396, s: 0.9 },
+          { x: 74, y: 222, s: 1.15 },
+          { x: 128, y: 146, s: 0.85 },
+          { x: 64, y: 492, s: 1.05 },
+          { x: 46, y: 66, s: 0.8 },
+        ].map((fl, i) => (
+          <g key={i} transform={`translate(${fl.x},${fl.y}) scale(${fl.s})`}>
+            <circle cx="0" cy="-10" r="6.2" strokeWidth="0.9" />
+            <circle cx="9.5" cy="-3.2" r="6.2" strokeWidth="0.9" />
+            <circle cx="6" cy="8.2" r="6.2" strokeWidth="0.9" />
+            <circle cx="-6" cy="8.2" r="6.2" strokeWidth="0.9" />
+            <circle cx="-9.5" cy="-3.2" r="6.2" strokeWidth="0.9" />
+            <circle cx="0" cy="0" r="3.4" fill="#DDD2BC" strokeWidth="0.8" />
+          </g>
+        ))}
+
+        {/* Tiny embossed buds */}
+        {[
+          { x: 22, y: 262 },
+          { x: 22, y: 54 },
+          { x: 114, y: 465 },
+          { x: 112, y: 268 },
+        ].map((b, i) => (
+          <ellipse
+            key={i}
+            cx={b.x}
+            cy={b.y}
+            rx="3.2"
+            ry="5.2"
+            strokeWidth="0.9"
+          />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Full-screen phone-centric blind-embossed ivory envelope splash screen
+ * with center olive-green wax seal (intertwined gold hearts) & "TAP TO OPEN".
  */
 export function EnvelopeIntro({ onOpenComplete }) {
   const prefersReducedMotion = useReducedMotion();
-  const [stage, setStage] = useState("sealed");
-
-  // Deterministic floating gold dust particles (avoiding layout shift)
-  const particles = useMemo(
-    () =>
-      Array.from({ length: 18 }, (_, i) => ({
-        id: i,
-        left: `${(i * 17 + 7) % 94 + 3}%`,
-        top: `${(i * 23 + 11) % 88 + 6}%`,
-        size: (i % 3) + 2,
-        duration: 5 + (i % 4) * 1.4,
-        delay: (i % 5) * 0.6,
-      })),
-    []
-  );
+  const [stage, setStage] = useState("sealed"); // "sealed" | "cracking" | "opening" | "revealing"
 
   useEffect(() => {
     if (stage === "cracking") {
-      const t1 = setTimeout(() => setStage("opening"), prefersReducedMotion ? 120 : 520);
+      const t1 = setTimeout(
+        () => setStage("opening"),
+        prefersReducedMotion ? 120 : 480
+      );
       return () => clearTimeout(t1);
     }
     if (stage === "opening") {
-      const t2 = setTimeout(() => setStage("sliding"), prefersReducedMotion ? 120 : 720);
+      const t2 = setTimeout(
+        () => setStage("revealing"),
+        prefersReducedMotion ? 120 : 900
+      );
       return () => clearTimeout(t2);
     }
-    if (stage === "sliding") {
-      const t3 = setTimeout(() => setStage("expanding"), prefersReducedMotion ? 120 : 880);
+    if (stage === "revealing") {
+      const t3 = setTimeout(
+        () => onOpenComplete(),
+        prefersReducedMotion ? 160 : 520
+      );
       return () => clearTimeout(t3);
-    }
-    if (stage === "expanding") {
-      const t4 = setTimeout(() => {
-        onOpenComplete();
-      }, prefersReducedMotion ? 180 : 760);
-      return () => clearTimeout(t4);
     }
   }, [stage, onOpenComplete, prefersReducedMotion]);
 
-  const handleOpenEnvelope = () => {
+  const handleOpen = () => {
     if (stage !== "sealed") return;
     if (prefersReducedMotion) {
-      setStage("expanding");
+      setStage("revealing");
     } else {
       setStage("cracking");
     }
   };
 
-  const handleSkip = () => {
-    onOpenComplete();
-  };
-
-  const flapOpen = stage === "opening" || stage === "sliding" || stage === "expanding";
-  const letterInFront = stage === "sliding" || stage === "expanding";
+  const flapsOpen = stage === "opening" || stage === "revealing";
 
   return (
-    <motion.section
-      aria-label="Interactive Wedding Invitation Envelope"
+    <motion.div
+      aria-label="Wedding Invitation Envelope Splash Screen"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.65, ease: "easeInOut" } }}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden parchment-bg px-4 py-6 sm:py-8"
+      exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
+      className="fixed inset-0 z-50 flex justify-center bg-[#241A18] overflow-hidden"
     >
-      {/* Subtle Islamic geometric background pattern */}
-      <div className="pointer-events-none absolute inset-0 islamic-lattice-bg opacity-70" />
-
-      {/* Soft ambient radial candlelight */}
+      {/* Desktop Ambient Backdrop matching the main site */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_44%,rgba(255,250,240,0.92)_0%,rgba(245,239,226,0.5)_48%,rgba(215,196,160,0.45)_100%)]"
-      />
-
-      {/* Gentle floating gold particles */}
-      {!prefersReducedMotion && (
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          {particles.map((p) => (
-            <motion.span
-              key={p.id}
-              style={{
-                left: p.left,
-                top: p.top,
-                width: p.size,
-                height: p.size,
-              }}
-              animate={{
-                y: [0, -24, 0],
-                opacity: [0.18, 0.65, 0.18],
-              }}
-              transition={{
-                duration: p.duration,
-                delay: p.delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute rounded-full bg-[#B08D57] shadow-[0_0_8px_rgba(176,141,87,0.65)]"
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Top bar: subtle Bismillah & Skip Intro */}
-      <div className="relative z-20 flex w-full max-w-5xl items-center justify-between">
-        <span className="text-[11px] uppercase tracking-[0.28em] text-[#56352F]/70 hidden sm:inline-block">
-          Royal Ivory Edition
-        </span>
-        <span className="arabic-text text-sm sm:text-base text-[#B08D57] mx-auto sm:mx-0">
-          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-        </span>
-        <button
-          type="button"
-          onClick={handleSkip}
-          className="inline-flex items-center gap-1 rounded-full border border-[#B08D57]/40 bg-[#FAF6ED]/80 px-3.5 py-1.5 text-xs font-medium tracking-[0.14em] uppercase text-[#56352F] backdrop-blur-sm transition-all hover:border-[#7B263A]/60 hover:text-[#7B263A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
-        >
-          Skip Intro
-          <ChevronRight className="h-3.5 w-3.5" />
-        </button>
+        className="pointer-events-none fixed inset-0 hidden sm:block"
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(176,141,87,0.18)_0%,rgba(48,35,33,0.65)_45%,rgba(24,16,15,0.96)_100%)]" />
+        <div className="absolute inset-0 islamic-lattice-bg opacity-20" />
       </div>
 
-      {/* Center Stage: Realistic Layered 3D Envelope */}
-      <div className="relative z-10 flex flex-1 flex-col items-center justify-center w-full max-w-2xl my-auto">
-        <motion.div
-          animate={
-            stage === "sealed" && !prefersReducedMotion
-              ? { y: [0, -7, 0] }
-              : stage === "expanding"
-              ? { scale: 1.06, opacity: 0.96 }
-              : { y: 0 }
-          }
-          transition={
-            stage === "sealed" && !prefersReducedMotion
-              ? { duration: 4.2, repeat: Infinity, ease: "easeInOut" }
-              : { duration: 0.6, ease: "easeOut" }
-          }
-          className="relative perspective-1600 w-[min(90vw,360px)] sm:w-[460px] md:w-[520px] aspect-[1.42/1]"
-        >
-          {/* Soft floor shadow beneath floating envelope */}
-          <motion.div
-            aria-hidden="true"
-            animate={
-              stage === "sealed" && !prefersReducedMotion
-                ? { scale: [1, 0.94, 1], opacity: [0.32, 0.22, 0.32] }
-                : { opacity: 0.16 }
-            }
-            transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-7 left-1/2 h-6 w-[86%] -translate-x-1/2 rounded-full bg-[#302321]/30 blur-xl"
-          />
-
-          {/* Envelope Outer Shell */}
-          <div className="relative h-full w-full preserve-3d">
-            {/* Layer 1: Envelope Back Wall */}
-            <div className="absolute inset-0 rounded-[4px] bg-[#EFE5D1] border border-[#B08D57]/45 shadow-[0_24px_55px_-12px_rgba(48,35,33,0.34)] overflow-hidden">
-              <div className="absolute inset-0 envelope-emboss-pattern opacity-80" />
-              {/* Inner ornate liner pattern visible once flap opens */}
-              <div
-                className="absolute inset-x-3 top-2 bottom-10 rounded-t-[2px] border border-[#B08D57]/35 opacity-90"
-                style={{
-                  background:
-                    "radial-gradient(circle at 50% 30%, rgba(123,38,58,0.08), rgba(215,196,160,0.45))",
-                }}
-              />
-            </div>
-
-            {/* Layer 2: Invitation Letter tucked inside */}
-            <div
-              className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${
-                letterInFront ? "z-30" : "z-10"
-              }`}
-            >
-              <InvitationLetter stage={stage} reducedMotion={!!prefersReducedMotion} />
-            </div>
-
-            {/* Layer 3: Envelope Front Pocket (Left, Right & Bottom Folds using SVG for crisp realistic creases) */}
-            <div className="pointer-events-none absolute inset-0 z-20 rounded-[4px] overflow-hidden">
-              <svg
-                viewBox="0 0 520 366"
-                preserveAspectRatio="none"
-                className="h-full w-full"
-                aria-hidden="true"
-              >
-                <defs>
-                  <linearGradient id="leftFoldGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" stopColor="#F6EFE1" />
-                    <stop offset="100%" stopColor="#EADFC9" />
-                  </linearGradient>
-                  <linearGradient id="rightFoldGrad" x1="100%" y1="50%" x2="0%" y2="50%">
-                    <stop offset="0%" stopColor="#F4ECD9" />
-                    <stop offset="100%" stopColor="#E6DAC2" />
-                  </linearGradient>
-                  <linearGradient id="bottomFoldGrad" x1="50%" y1="100%" x2="50%" y2="0%">
-                    <stop offset="0%" stopColor="#F9F4E8" />
-                    <stop offset="75%" stopColor="#EFE4CF" />
-                    <stop offset="100%" stopColor="#E2D3B7" />
-                  </linearGradient>
-                  <filter id="foldShadow" x="-10%" y="-10%" width="120%" height="120%">
-                    <feDropShadow dx="0" dy="-2" stdDeviation="4" floodColor="#302321" floodOpacity="0.14" />
-                  </filter>
-                </defs>
-
-                {/* Left triangular fold */}
-                <polygon
-                  points="0,0 268,195 0,366"
-                  fill="url(#leftFoldGrad)"
-                  stroke="#B08D57"
-                  strokeOpacity="0.3"
-                  strokeWidth="1"
-                />
-                {/* Right triangular fold */}
-                <polygon
-                  points="520,0 252,195 520,366"
-                  fill="url(#rightFoldGrad)"
-                  stroke="#B08D57"
-                  strokeOpacity="0.3"
-                  strokeWidth="1"
-                />
-                {/* Bottom pocket fold */}
-                <path
-                  d="M0 366 L236 176 Q260 158 284 176 L520 366 Z"
-                  fill="url(#bottomFoldGrad)"
-                  filter="url(#foldShadow)"
-                  stroke="#B08D57"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.2"
-                />
-                {/* Fine antique gold filigree trim along pocket V */}
-                <path
-                  d="M16 356 L240 184 Q260 169 280 184 L504 356"
-                  fill="none"
-                  stroke="#B08D57"
-                  strokeOpacity="0.45"
-                  strokeWidth="0.9"
-                />
-              </svg>
-            </div>
-
-            {/* Layer 4: Hinged 3D Top Triangular Flap */}
-            <motion.div
-              style={{ transformOrigin: "top center" }}
-              initial={{ rotateX: 0 }}
-              animate={{ rotateX: flapOpen ? -178 : 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0.2 : 0.78,
-                ease: [0.4, 0, 0.2, 1],
-              }}
-              className={`absolute inset-x-0 top-0 h-[62%] preserve-3d ${
-                flapOpen ? "z-15" : "z-30"
-              }`}
-            >
-              {/* Front of Top Flap (closed view) */}
-              <div className="absolute inset-0 backface-hidden">
-                <svg
-                  viewBox="0 0 520 227"
-                  preserveAspectRatio="none"
-                  className="h-full w-full drop-shadow-[0_10px_14px_rgba(48,35,33,0.16)]"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="topFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-                      <stop offset="0%" stopColor="#FAF5E9" />
-                      <stop offset="65%" stopColor="#F2E8D4" />
-                      <stop offset="100%" stopColor="#E6D7BA" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M0 0 L520 0 L282 204 Q260 222 238 204 Z"
-                    fill="url(#topFlapGrad)"
-                    stroke="#B08D57"
-                    strokeOpacity="0.5"
-                    strokeWidth="1.2"
-                  />
-                  {/* Inner gold border tracing the flap */}
-                  <path
-                    d="M18 8 L502 8 L277 194 Q260 208 243 194 Z"
-                    fill="none"
-                    stroke="#B08D57"
-                    strokeOpacity="0.45"
-                    strokeWidth="0.9"
-                  />
-                  {/* Subtle blind-embossed geometric star near flap apex */}
-                  <circle
-                    cx="260"
-                    cy="92"
-                    r="36"
-                    fill="none"
-                    stroke="#B08D57"
-                    strokeOpacity="0.2"
-                    strokeWidth="0.8"
-                    strokeDasharray="3 3"
-                  />
-                </svg>
-              </div>
-
-              {/* Back of Top Flap (ornate Ottoman liner revealed when opened) */}
-              <div
-                style={{ transform: "rotateX(180deg)" }}
-                className="absolute inset-0 backface-hidden"
-              >
-                <svg
-                  viewBox="0 0 520 227"
-                  preserveAspectRatio="none"
-                  className="h-full w-full"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <pattern
-                      id="linerPattern"
-                      width="32"
-                      height="32"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <path
-                        d="M16 2 L20 12 L30 16 L20 20 L16 30 L12 20 L2 16 L12 12 Z"
-                        fill="none"
-                        stroke="#B08D57"
-                        strokeWidth="0.7"
-                        strokeOpacity="0.45"
-                      />
-                    </pattern>
-                  </defs>
-                  <path
-                    d="M0 0 L520 0 L282 204 Q260 222 238 204 Z"
-                    fill="#7B263A"
-                    stroke="#B08D57"
-                    strokeWidth="1.2"
-                  />
-                  <path
-                    d="M12 6 L508 6 L278 197 Q260 212 242 197 Z"
-                    fill="url(#linerPattern)"
-                  />
-                </svg>
-              </div>
-            </motion.div>
-
-            {/* Layer 5: Interactive Burgundy Wax Seal at Flap Tip */}
-            <AnimatePresence>
-              {!flapOpen && (
-                <div className="absolute left-1/2 top-[57%] z-40 -translate-x-1/2 -translate-y-1/2">
-                  <WaxSeal
-                    initials={weddingConfig.initials}
-                    isCracking={stage === "cracking"}
-                    isBroken={flapOpen}
-                    onClick={handleOpenEnvelope}
-                    reducedMotion={!!prefersReducedMotion}
-                  />
-                </div>
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
-
-        {/* Copy & Call to Action Below Envelope */}
+      {/* Centered Phone-View Envelope Container */}
+      <div className="relative z-10 h-[100dvh] w-full max-w-[520px] sm:max-w-[580px] overflow-hidden perspective-1600 bg-[#EFE9DA] sm:border-x sm:border-[#B08D57]/35 sm:shadow-[0_0_100px_rgba(0,0,0,0.68)]">
+        {/* Inner Invitation Hero Revealed Behind the Opening Flaps */}
         <motion.div
           animate={{
-            opacity: stage === "sealed" ? 1 : 0,
-            y: stage === "sealed" ? 0 : 12,
+            scale: flapsOpen ? 1 : 0.94,
+            opacity: flapsOpen ? 1 : 0.25,
           }}
-          transition={{ duration: 0.4 }}
-          className="mt-10 sm:mt-12 text-center max-w-md px-2"
+          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 overflow-hidden pointer-events-none"
         >
-          <p className="text-[11px] sm:text-xs font-medium uppercase tracking-[0.3em] text-[#B08D57]">
-            {weddingConfig.invitation.eyebrow || "A Special Invitation Awaits You"}
-          </p>
+          <HeroSection />
+        </motion.div>
 
-          <p className="mt-3 font-serif text-lg sm:text-xl italic text-[#56352F] leading-relaxed">
-            &ldquo;{weddingConfig.invitation.message}&rdquo;
-          </p>
-
+        {/* Subtle Skip Button in Top Right */}
+        {stage === "sealed" && (
           <button
             type="button"
-            onClick={handleOpenEnvelope}
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#7B263A]/35 bg-[#7B263A]/5 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.25em] text-[#7B263A] transition-all hover:bg-[#7B263A] hover:text-[#F5EFE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+            onClick={onOpenComplete}
+            className="absolute right-4 top-4 z-40 rounded-full border border-[#B08D57]/40 bg-[#FAF6ED]/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#56352F]/75 backdrop-blur-sm transition hover:border-[#3E4E2B] hover:text-[#3E4E2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
           >
-            <Sparkles className="h-3.5 w-3.5" />
-            Tap the Seal to Open
+            Skip
           </button>
-        </motion.div>
-      </div>
-
-      {/* Bottom subtle spacer */}
-      <div className="relative z-10 h-4" aria-hidden="true" />
-
-      {/* Full-screen white-ivory expansion veil at end of opening */}
-      <AnimatePresence>
-        {stage === "expanding" && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: prefersReducedMotion ? 0.15 : 0.65, ease: "easeInOut" }}
-            className="pointer-events-none fixed inset-0 z-50 parchment-bg"
-          />
         )}
-      </AnimatePresence>
-    </motion.section>
+
+        {/* 4-Flap Full-Screen Blind-Embossed Ivory Envelope */}
+        <div className="relative h-full w-full preserve-3d">
+          {/* LEFT FLAP */}
+          <motion.div
+            style={{ transformOrigin: "left center" }}
+            initial={{ rotateY: 0 }}
+            animate={{ rotateY: flapsOpen ? -155 : 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.2 : 0.92,
+              ease: [0.4, 0, 0.2, 1],
+            }}
+            className="pointer-events-none absolute inset-0 z-10 backface-hidden"
+          >
+            <svg
+              viewBox="0 0 580 1000"
+              preserveAspectRatio="none"
+              className="h-full w-full drop-shadow-[4px_0_14px_rgba(48,35,33,0.12)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="leftEnvFlap" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stopColor="#ECE5D5" />
+                  <stop offset="70%" stopColor="#F4EFE3" />
+                  <stop offset="100%" stopColor="#E6DEC9" />
+                </linearGradient>
+              </defs>
+              <polygon
+                points="0,0 292,500 0,1000"
+                fill="url(#leftEnvFlap)"
+                stroke="#D8CEB8"
+                strokeWidth="1.2"
+              />
+            </svg>
+            <EmbossedBotanicalVine
+              variant="tall"
+              className="absolute left-[2%] top-[14%] h-[72%] w-auto opacity-90"
+            />
+          </motion.div>
+
+          {/* RIGHT FLAP */}
+          <motion.div
+            style={{ transformOrigin: "right center" }}
+            initial={{ rotateY: 0 }}
+            animate={{ rotateY: flapsOpen ? 155 : 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.2 : 0.92,
+              ease: [0.4, 0, 0.2, 1],
+            }}
+            className="pointer-events-none absolute inset-0 z-10 backface-hidden"
+          >
+            <svg
+              viewBox="0 0 580 1000"
+              preserveAspectRatio="none"
+              className="h-full w-full drop-shadow-[-4px_0_14px_rgba(48,35,33,0.12)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="rightEnvFlap" x1="100%" y1="50%" x2="0%" y2="50%">
+                  <stop offset="0%" stopColor="#ECE5D5" />
+                  <stop offset="70%" stopColor="#F4EFE3" />
+                  <stop offset="100%" stopColor="#E6DEC9" />
+                </linearGradient>
+              </defs>
+              <polygon
+                points="580,0 288,500 580,1000"
+                fill="url(#rightEnvFlap)"
+                stroke="#D8CEB8"
+                strokeWidth="1.2"
+              />
+            </svg>
+            <EmbossedBotanicalVine
+              variant="tall"
+              className="absolute right-[2%] top-[14%] h-[72%] w-auto -scale-x-100 opacity-90"
+            />
+          </motion.div>
+
+          {/* BOTTOM FLAP (with TAP TO OPEN below the center seal) */}
+          <motion.div
+            style={{ transformOrigin: "bottom center" }}
+            initial={{ rotateX: 0 }}
+            animate={{ rotateX: flapsOpen ? 168 : 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.2 : 0.92,
+              ease: [0.4, 0, 0.2, 1],
+            }}
+            className="absolute inset-0 z-20 backface-hidden"
+          >
+            <svg
+              viewBox="0 0 580 1000"
+              preserveAspectRatio="none"
+              className="pointer-events-none h-full w-full drop-shadow-[0_-6px_18px_rgba(48,35,33,0.14)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="bottomEnvFlap" x1="50%" y1="100%" x2="50%" y2="0%">
+                  <stop offset="0%" stopColor="#EBE4D3" />
+                  <stop offset="65%" stopColor="#F3EEE1" />
+                  <stop offset="100%" stopColor="#FAF6EC" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 1000 L262 522 Q290 486 318 522 L580 1000 Z"
+                fill="url(#bottomEnvFlap)"
+                stroke="#D5CBB5"
+                strokeWidth="1.2"
+              />
+            </svg>
+
+            {/* Symmetric embossed botanical vines on lower flap */}
+            <EmbossedBotanicalVine
+              variant="corner"
+              className="absolute left-[14%] bottom-[2%] h-[28%] w-auto opacity-85"
+            />
+            <EmbossedBotanicalVine
+              variant="corner"
+              className="absolute right-[14%] bottom-[2%] h-[28%] w-auto -scale-x-100 opacity-85"
+            />
+
+            {/* ^ TAP TO OPEN Prompt centered just below the wax seal */}
+            {stage === "sealed" && (
+              <motion.button
+                type="button"
+                onClick={handleOpen}
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : { y: [0, -3, 0], opacity: [0.72, 1, 0.72] }
+                }
+                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute left-1/2 top-[61.5%] -translate-x-1/2 z-30 flex flex-col items-center gap-1.5 px-5 py-2 text-[#56352F]/80 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+              >
+                <ChevronUp className="h-4 w-4 stroke-[1.5] text-[#56352F]/75" />
+                <span className="text-[11px] sm:text-xs font-normal uppercase tracking-[0.34em]">
+                  Tap to Open
+                </span>
+              </motion.button>
+            )}
+          </motion.div>
+
+          {/* TOP FLAP */}
+          <motion.div
+            style={{ transformOrigin: "top center" }}
+            initial={{ rotateX: 0 }}
+            animate={{ rotateX: flapsOpen ? -172 : 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0.2 : 0.92,
+              ease: [0.4, 0, 0.2, 1],
+            }}
+            className="pointer-events-none absolute inset-0 z-30 backface-hidden"
+          >
+            <svg
+              viewBox="0 0 580 1000"
+              preserveAspectRatio="none"
+              className="h-full w-full drop-shadow-[0_10px_22px_rgba(48,35,33,0.16)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="topEnvFlap" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stopColor="#EFE9DA" />
+                  <stop offset="65%" stopColor="#F6F2E7" />
+                  <stop offset="100%" stopColor="#E9E1CE" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 0 L580 0 L318 478 Q290 518 262 478 Z"
+                fill="url(#topEnvFlap)"
+                stroke="#D4CAB3"
+                strokeWidth="1.2"
+              />
+            </svg>
+
+            {/* Symmetric embossed botanical vines on top flap */}
+            <EmbossedBotanicalVine
+              variant="corner"
+              className="absolute left-[13%] top-[2%] h-[28%] w-auto -scale-y-100 opacity-85"
+            />
+            <EmbossedBotanicalVine
+              variant="corner"
+              className="absolute right-[13%] top-[2%] h-[28%] w-auto scale-[-1] opacity-85"
+            />
+          </motion.div>
+
+          {/* CENTER OLIVE-GREEN WAX SEAL */}
+          <AnimatePresence>
+            {!flapsOpen && (
+              <div className="absolute left-1/2 top-1/2 z-40 -translate-x-1/2 -translate-y-1/2">
+                <WaxSeal
+                  isCracking={stage === "cracking"}
+                  isBroken={flapsOpen}
+                  onClick={handleOpen}
+                  reducedMotion={!!prefersReducedMotion}
+                />
+              </div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+    </motion.div>
   );
 }
