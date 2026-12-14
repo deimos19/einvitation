@@ -5,6 +5,7 @@ import { EnvelopeIntro } from "./components/EnvelopeIntro";
 import { HeroSection } from "./components/HeroSection";
 import { TwoSoulsSection } from "./components/TwoSoulsSection";
 import { CoupleSection } from "./components/CoupleSection";
+import { OurStorySection } from "./components/OurStorySection";
 import { MusicPlayer } from "./components/MusicPlayer";
 
 export function App() {
@@ -54,6 +55,7 @@ export function App() {
               <HeroSection />
               <TwoSoulsSection />
               <CoupleSection />
+              <OurStorySection />
             </main>
 
             <MusicPlayer />

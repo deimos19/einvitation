@@ -71,6 +71,43 @@ export const weddingConfig = {
     dressCode: "Evening Formal / Emerald & Champagne",
   },
 
+  story: {
+    enabled: true,
+    eyebrow: "Written in Qadr",
+    heading: "Our Story",
+    subheading: "Every chapter guided by faith, gratitude, and grace",
+    milestones: [
+      {
+        chapter: "Chapter I",
+        dateLabel: "The Beginning",
+        title: "First Crossing of Paths",
+        description:
+          "What began with a respectful introduction and warm conversations soon felt like something written long before we met.",
+      },
+      {
+        chapter: "Chapter II",
+        dateLabel: "Blessings & Harmony",
+        title: "When Families Met",
+        description:
+          "With the warmth, wisdom, and heartfelt duas of both our families, two households came together in gratitude and joy.",
+      },
+      {
+        chapter: "Chapter III",
+        dateLabel: "The Promise",
+        title: "A Covenant of Faith",
+        description:
+          "Putting our trust in Allah, we chose a shared journey of companionship, mercy, patience, and lifelong devotion.",
+      },
+      {
+        chapter: "Chapter IV",
+        dateLabel: "17th January 2027",
+        title: "Our Nikah Day",
+        description:
+          "Surrounded by the prayers and presence of our loved ones, two souls step forward into one blessed destiny.",
+      },
+    ],
+  },
+
   gallery: {
     enabled: true,
     heading: "Moments & Aesthetics",
