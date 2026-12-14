@@ -7,6 +7,7 @@ import { TwoSoulsSection } from "./components/TwoSoulsSection";
 import { CoupleSection } from "./components/CoupleSection";
 import { OurStorySection } from "./components/OurStorySection";
 import { WhenWhereSection } from "./components/WhenWhereSection";
+import { ClosingCaption } from "./components/ClosingCaption";
 import { MusicPlayer } from "./components/MusicPlayer";
 
 export function App() {
@@ -61,6 +62,7 @@ export function App() {
           <CoupleSection />
           <OurStorySection />
           <WhenWhereSection />
+          <ClosingCaption />
         </main>
 
         {isEnvelopeOpen && <MusicPlayer />}

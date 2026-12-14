@@ -36,6 +36,9 @@ export const weddingConfig = {
     heroLabel: "Wedding",
     heroDateText: "17th January 2027",
     heroTagline: "An Invitation to Love, Faith & Blessings",
+    closingCaption: "Hope to see you there",
+    closingCouple: "Ajmal & Sajna",
+    closingDate: "Sunday · 17 January 2027",
     announcementHeading: "Two Hearts, One Beautiful Beginning",
     announcementBody:
       "With the blessings of Almighty Allah and the warmth of our beloved families, we joyfully invite you to join us as two lives unite in faith, harmony, and devotion. Your presence and heartfelt prayers are the greatest gifts we could ask for.",
