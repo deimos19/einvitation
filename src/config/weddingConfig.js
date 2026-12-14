@@ -10,15 +10,15 @@
 
 export const weddingConfig = {
   groom: {
-    name: "Mohammed Adil",
-    heroName: "Adil",
+    name: "Ajmal Rasheed",
+    heroName: "Ajmal Rasheed",
     fatherName: "Groom's Father Name",
     title: "Son of Mr. & Mrs.",
   },
 
   bride: {
-    name: "Fathima Sherin",
-    heroName: "Sherin",
+    name: "Sajna Sajeer",
+    heroName: "Sajna Sajeer",
     fatherName: "Bride's Father Name",
     title: "Daughter of Mr. & Mrs.",
   },
@@ -36,6 +36,8 @@ export const weddingConfig = {
     eyebrow: "A Special Invitation Awaits You",
     message:
       "With love and gratitude, we invite you to be part of our special day.",
+    heroLabel: "Wedding",
+    heroDateText: "17th January 2027",
     heroTagline: "An Invitation to Love, Faith & Blessings",
     announcementHeading: "Two Hearts, One Beautiful Beginning",
     announcementBody:
@@ -46,9 +48,9 @@ export const weddingConfig = {
     enabled: true,
     title: "Nikah Ceremony",
     subtitle: "The Sacred Covenant",
-    date: "2027-01-15",
+    date: "2027-01-17",
     time: "10:30 AM",
-    hijriDate: "6 Sha'ban 1448 AH",
+    hijriDate: "8 Sha'ban 1448 AH",
     venue: "Grand Courtyard Hall",
     city: "Sample City",
     address: "123 Heritage Crescent Road, Sample District, City 000000",
@@ -60,9 +62,9 @@ export const weddingConfig = {
     enabled: true,
     title: "Walima Reception",
     subtitle: "A Feast of Gratitude & Joy",
-    date: "2027-01-16",
+    date: "2027-01-18",
     time: "07:00 PM",
-    hijriDate: "7 Sha'ban 1448 AH",
+    hijriDate: "9 Sha'ban 1448 AH",
     venue: "Royal Ivory Pavilion (Sample Venue)",
     address: "456 Pearl Garden Boulevard, Sample District, City 000000",
     mapsUrl: "https://maps.google.com/?q=Royal+Ivory+Pavilion",
