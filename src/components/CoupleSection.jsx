@@ -1,5 +1,4 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
 import { DustReveal } from "./DustReveal";
 
@@ -82,14 +81,13 @@ function FamilyCard({
   badgeLabel,
   name,
   lineage,
-  showCornerSprig = false,
   delay = 0,
 }) {
   return (
     <DustReveal delay={delay}>
       <div className="relative mx-auto w-full pt-4">
         {/* Main Scalloped Card Container */}
-        <div className="relative rounded-2xl border-[1.5px] border-[#B08D57]/80 bg-gradient-to-b from-[#FBF7EE] to-[#F3EBD8] px-5 pt-11 pb-8 sm:px-8 sm:pt-12 sm:pb-9 text-center shadow-[0_14px_34px_-12px_rgba(48,35,33,0.18)]">
+        <div className="relative rounded-2xl border-[1.5px] border-[#B08D57]/80 bg-gradient-to-b from-[#FBF7EE] to-[#F3EBD8] px-5 pt-11 pb-8 sm:px-8 sm:pt-12 sm:pb-9 text-center">
           {/* Subtle inner hairline border */}
           <div className="pointer-events-none absolute inset-1.5 rounded-[12px] border border-[#B08D57]/25" />
 
@@ -99,7 +97,7 @@ function FamilyCard({
               viewBox="0 0 240 42"
               preserveAspectRatio="none"
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full drop-shadow-[0_4px_8px_rgba(48,35,33,0.16)]"
+              className="absolute inset-0 h-full w-full"
             >
               <path
                 d="M 6 22 Q 26 22 44 13 Q 82 3 120 2 Q 158 3 196 13 Q 214 22 234 22 Q 222 39 198 40 L 42 40 Q 18 39 6 22 Z"
@@ -119,19 +117,9 @@ function FamilyCard({
 
           <CardInnerWatermarks />
 
-          {/* Optional bottom-left floral sprig on Groom card */}
-          {showCornerSprig && (
-            <img
-              src="./images/floral-branch.png"
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute -left-2 -bottom-2 z-10 w-[84px] sm:w-[98px] h-auto -rotate-12 object-contain opacity-90"
-            />
-          )}
-
           {/* Script Name */}
           <div className="relative z-10">
-            <h3 className="font-script text-[54px] sm:text-[66px] font-normal leading-none text-[#364526] drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+            <h3 className="font-script text-[54px] sm:text-[66px] font-normal leading-none text-[#364526]">
               {name}
             </h3>
 
@@ -171,7 +159,6 @@ function FamilyCard({
  * Groom & Bride Family Cards Section matching the uploaded reference design.
  */
 export function CoupleSection() {
-  const prefersReducedMotion = useReducedMotion();
   const { groom, bride } = weddingConfig;
 
   return (
@@ -190,39 +177,11 @@ export function CoupleSection() {
         className="pointer-events-none absolute -left-12 -bottom-12 h-48 w-48 -rotate-12 islamic-lattice-bg opacity-50 [mask-image:radial-gradient(circle,black_30%,transparent_75%)]"
       />
 
-      {/* Top-Left & Bottom-Right Jasmine Branches */}
-      <motion.img
-        src="./images/floral-branch.png"
-        alt=""
-        aria-hidden="true"
-        style={{ transformOrigin: "top left" }}
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { rotate: [0, 1.8, -0.9, 1.4, 0] }
-        }
-        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -left-6 -top-4 z-10 w-[145px] sm:w-[175px] h-auto object-contain"
-      />
-      <motion.img
-        src="./images/floral-branch.png"
-        alt=""
-        aria-hidden="true"
-        style={{ transformOrigin: "bottom right" }}
-        animate={
-          prefersReducedMotion
-            ? undefined
-            : { rotate: [0, -1.8, 0.9, -1.3, 0] }
-        }
-        transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -right-6 -bottom-4 z-10 w-[150px] sm:w-[180px] h-auto -scale-x-100 rotate-12 object-contain"
-      />
-
       {/* Top Intertwined Rings Medallion Header */}
       <DustReveal className="relative z-20 mb-8 flex items-center justify-center gap-3">
         <span className="h-[1px] w-20 sm:w-28 bg-gradient-to-r from-transparent to-[#B08D57]/80" />
         <span className="h-1.5 w-1.5 rotate-45 bg-[#B08D57]" />
-        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B08D57] bg-[#3E4E2B] shadow-md">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[#B08D57] bg-[#3E4E2B]">
           <svg
             width="22"
             height="16"
@@ -245,7 +204,6 @@ export function CoupleSection() {
           badgeLabel="The Groom"
           name={groom.name}
           lineage={`${groom.title} ${groom.fatherName}`}
-          showCornerSprig
           delay={0.05}
         />
 
