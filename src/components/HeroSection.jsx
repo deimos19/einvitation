@@ -73,10 +73,10 @@ export function HeroSection() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
-          className="absolute inset-x-0 top-[38.5%] bottom-[10.5%] flex flex-col items-center justify-between text-center px-4"
+          className="absolute inset-x-0 top-[42.5%] bottom-[10.5%] flex flex-col items-center justify-between text-center px-4"
         >
-          {/* Top Label: Wedding */}
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.34em] text-[#56352F]">
+          {/* Top Label: Wedding in Calligraphic Script */}
+          <p className="mt-2 sm:mt-3 font-script text-[28px] sm:text-[34px] font-normal tracking-[0.03em] leading-none text-[#56352F]">
             {invitation.heroLabel || "Wedding"}
           </p>
 
