@@ -3,9 +3,6 @@
  * ----------------------------------
  * Edit all personal, ceremony, venue, gallery, RSVP, and theme details here
  * without modifying any individual React components.
- *
- * NOTE: Currently populated with sample placeholder data for demonstration.
- * Replace every field below with your actual wedding details before publishing.
  */
 
 export const weddingConfig = {
@@ -49,26 +46,29 @@ export const weddingConfig = {
     title: "Nikah Ceremony",
     subtitle: "The Sacred Covenant",
     date: "2027-01-17",
-    time: "10:30 AM",
-    hijriDate: "8 Sha'ban 1448 AH",
-    venue: "Grand Courtyard Hall",
-    city: "Sample City",
-    address: "123 Heritage Crescent Road, Sample District, City 000000",
-    mapsUrl: "https://maps.google.com/?q=Grand+Courtyard+Hall",
-    dressCode: "Modest Traditional / Formal Ivory & Gold",
+    time: "11:30 AM",
+    timeDisplay: "11:30 AM – 12:00 Noon",
+    hijriDate: "9 Shahban 1448",
+    venue: "Cosmo Convention Centre",
+    city: "Vavvakkavu",
+    address: "",
+    mapsUrl: "https://maps.google.com/?q=Cosmo+Convention+Centre+Vavvakkavu",
+    dressCode: "",
   },
 
   walima: {
     enabled: true,
     title: "Walima Reception",
     subtitle: "A Feast of Gratitude & Joy",
-    date: "2027-01-18",
-    time: "07:00 PM",
-    hijriDate: "9 Sha'ban 1448 AH",
-    venue: "Royal Ivory Pavilion (Sample Venue)",
-    address: "456 Pearl Garden Boulevard, Sample District, City 000000",
-    mapsUrl: "https://maps.google.com/?q=Royal+Ivory+Pavilion",
-    dressCode: "Evening Formal / Emerald & Champagne",
+    date: "2027-01-17",
+    time: "12:00 PM",
+    timeDisplay: "Following Nikah Ceremony",
+    hijriDate: "9 Shahban 1448",
+    venue: "Cosmo Convention Centre",
+    city: "Vavvakkavu",
+    address: "",
+    mapsUrl: "https://maps.google.com/?q=Cosmo+Convention+Centre+Vavvakkavu",
+    dressCode: "",
   },
 
   story: {

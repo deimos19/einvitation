@@ -45,6 +45,7 @@ export function WhenWhereSection() {
       title: "Wedding Ceremony",
       date: nikah.date,
       time: nikah.time,
+      timeDisplay: nikah.timeDisplay || nikah.time,
       hijriDate: nikah.hijriDate,
       venue: nikah.venue,
       city: nikah.city,
@@ -65,6 +66,7 @@ export function WhenWhereSection() {
             title: "Reception Dinner",
             date: walima.date,
             time: walima.time,
+            timeDisplay: walima.timeDisplay || walima.time,
             hijriDate: walima.hijriDate,
             venue: walima.venue,
             city: walima.city,
@@ -241,7 +243,7 @@ export function WhenWhereSection() {
 
                   <div className="pt-1 flex items-center justify-center gap-1.5 text-sm font-medium text-[#56352F]">
                     <Clock className="h-4 w-4 text-[#B08D57]" />
-                    <span>{activeEvent.time}</span>
+                    <span>{activeEvent.timeDisplay || activeEvent.time}</span>
                   </div>
                 </div>
 
@@ -255,9 +257,11 @@ export function WhenWhereSection() {
                     {activeEvent.venue}
                     {activeEvent.city ? ` • ${activeEvent.city}` : ""}
                   </p>
-                  <p className="mx-auto max-w-sm text-xs sm:text-sm leading-relaxed text-[#56352F]">
-                    {activeEvent.address}
-                  </p>
+                  {activeEvent.address && (
+                    <p className="mx-auto max-w-sm text-xs sm:text-sm leading-relaxed text-[#56352F]">
+                      {activeEvent.address}
+                    </p>
+                  )}
                   {activeEvent.dressCode && (
                     <p className="pt-1 text-xs italic text-[#56352F]/80">
                       Attire: {activeEvent.dressCode}
