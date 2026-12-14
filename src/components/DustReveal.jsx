@@ -2,8 +2,8 @@ import React, { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
- * Reusable golden-dust materialization reveal for website text sections.
- * Respects prefers-reduced-motion automatically.
+ * GPU-composited golden-dust materialization reveal for website text sections.
+ * Uses pure transform/opacity (no heavy blur filter repaints) for zero flicker.
  */
 export function DustReveal({
   children,
@@ -33,10 +33,10 @@ export function DustReveal({
       {showMotes && (
         <motion.div
           aria-hidden="true"
-          initial={{ opacity: 0, scale: 1.18 }}
+          initial={{ opacity: 0, scale: 1.16 }}
           whileInView={{ opacity: [0, 0.85, 0], scale: 0.72 }}
-          viewport={{ once: true, amount: 0.22 }}
-          transition={{ duration: 1.05, delay, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 1.0, delay, ease: "easeOut" }}
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           {motes.map((m) => (
@@ -55,10 +55,10 @@ export function DustReveal({
       )}
 
       <motion.div
-        initial={{ opacity: 0, y: 12, scale: 0.96, filter: "blur(10px)" }}
-        whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-        viewport={{ once: true, amount: 0.22 }}
-        transition={{ duration: 0.85, delay, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0, y: 14, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>

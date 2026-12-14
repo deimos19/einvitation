@@ -40,18 +40,12 @@ export function App() {
         <div className="absolute inset-0 islamic-lattice-bg opacity-20" />
       </div>
 
-      {/* Centered Invitation Sheet (fades in smoothly directly beneath the parting envelope flaps) */}
+      {/* Centered Invitation Sheet (fades in smoothly without scaling to keep scroll sharp) */}
       <motion.div
-        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.975 }}
-        animate={
-          invitationVisible
-            ? { opacity: 1, scale: 1 }
-            : prefersReducedMotion
-            ? { opacity: 0 }
-            : { opacity: 0, scale: 0.975 }
-        }
+        initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
+        animate={{ opacity: invitationVisible ? 1 : 0 }}
         transition={{
-          duration: prefersReducedMotion ? 0.2 : 1.55,
+          duration: prefersReducedMotion ? 0.2 : 1.45,
           ease: [0.22, 1, 0.36, 1],
         }}
         className="relative z-10 mx-auto w-full max-w-[520px] sm:max-w-[580px] min-h-[100dvh] parchment-bg sm:border-x sm:border-[#B08D57]/35 sm:shadow-[0_0_100px_rgba(0,0,0,0.68)]"
