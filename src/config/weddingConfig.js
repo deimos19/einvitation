@@ -162,14 +162,10 @@ export const weddingConfig = {
   },
 
   music: {
-    // Set enabled: true and provide a local audio file path (e.g. "./audio/nasheed.mp3")
-    // Music will only play after explicit user interaction.
     enabled: true,
-    title: "Soft Instrumental Nasheed",
-    artist: "Ambient Oud & Harp",
-    // Uses a local Web Audio synthesized ambient chord progression when url is empty,
-    // or plays the configured local audio file URL when provided.
-    url: "",
+    title: "Reunited",
+    artist: "Wedding Theme",
+    url: "./audio/Reunited (mp3cut.net).mp3.mpeg",
   },
 
   theme: {

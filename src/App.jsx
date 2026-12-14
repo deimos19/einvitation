@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "./config/weddingConfig";
 import { EnvelopeIntro } from "./components/EnvelopeIntro";
@@ -13,13 +13,73 @@ import { MusicPlayer } from "./components/MusicPlayer";
 export function App() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const [invitationVisible, setInvitationVisible] = useState(false);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const { groom, bride } = weddingConfig;
+  const { groom, bride, music } = weddingConfig;
 
   useEffect(() => {
     document.title = `${groom.heroName || groom.name} & ${bride.heroName || bride.name} — Wedding Invitation`;
   }, [groom.heroName, groom.name, bride.heroName, bride.name]);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const ensureAudio = () => {
+    if (!audioRef.current && music?.url) {
+      const audio = new Audio(encodeURI(music.url));
+      audio.loop = true;
+      audio.volume = 0.7;
+      audio.preload = "auto";
+      audioRef.current = audio;
+    }
+    return audioRef.current;
+  };
+
+  // Triggered synchronously inside the user's Tap to Open click for browser autoplay compliance
+  const handleUserTapOpen = () => {
+    if (!music?.enabled || !music?.url) return;
+    try {
+      const audio = ensureAudio();
+      if (!audio) return;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => setIsMusicPlaying(true))
+          .catch(() => setIsMusicPlaying(false));
+      } else {
+        setIsMusicPlaying(true);
+      }
+    } catch {
+      setIsMusicPlaying(false);
+    }
+  };
+
+  const handleToggleMusic = async () => {
+    if (!music?.enabled || !music?.url) return;
+    const audio = ensureAudio();
+    if (!audio) return;
+
+    if (isMusicPlaying) {
+      audio.pause();
+      setIsMusicPlaying(false);
+      return;
+    }
+
+    try {
+      await audio.play();
+      setIsMusicPlaying(true);
+    } catch {
+      setIsMusicPlaying(false);
+    }
+  };
 
   const handleStartReveal = () => {
     setInvitationVisible(true);
@@ -65,12 +125,18 @@ export function App() {
           <ClosingCaption />
         </main>
 
-        {isEnvelopeOpen && <MusicPlayer />}
+        {isEnvelopeOpen && (
+          <MusicPlayer
+            isPlaying={isMusicPlaying}
+            onTogglePlay={handleToggleMusic}
+          />
+        )}
       </motion.div>
 
       {/* Splash Envelope Overlay */}
       {!isEnvelopeOpen && (
         <EnvelopeIntro
+          onUserTapOpen={handleUserTapOpen}
           onStartReveal={handleStartReveal}
           onOpenComplete={handleOpenComplete}
         />

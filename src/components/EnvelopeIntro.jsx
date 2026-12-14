@@ -150,7 +150,7 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
  * Opens slowly and smoothly while fading in the live invitation directly underneath
  * with zero flicker or transition seam.
  */
-export function EnvelopeIntro({ onStartReveal, onOpenComplete }) {
+export function EnvelopeIntro({ onUserTapOpen, onStartReveal, onOpenComplete }) {
   const prefersReducedMotion = useReducedMotion();
   const [stage, setStage] = useState("sealed"); // "sealed" | "cracking" | "opening" | "fading"
 
@@ -192,6 +192,7 @@ export function EnvelopeIntro({ onStartReveal, onOpenComplete }) {
 
   const handleOpen = () => {
     if (stage !== "sealed") return;
+    onUserTapOpen?.();
     if (prefersReducedMotion) {
       onStartReveal?.();
       setStage("fading");
@@ -201,6 +202,7 @@ export function EnvelopeIntro({ onStartReveal, onOpenComplete }) {
   };
 
   const handleSkip = () => {
+    onUserTapOpen?.();
     onStartReveal?.();
     setStage("fading");
   };
