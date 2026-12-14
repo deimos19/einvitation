@@ -34,7 +34,7 @@ export function TwoSoulsSection() {
   });
 
   // 1. Girl glides left -> right to stand close beside Boy (Groom overlaps her side edge)
-  const girlLeft = useTransform(smoothProgress, [0.08, 0.46], ["4%", "44%"]);
+  const girlLeft = useTransform(smoothProgress, [0.08, 0.46], ["4%", "49%"]);
 
   // 2. "Two Souls" glides horizontally left -> right into its left spot
   const twoSoulsX = useTransform(smoothProgress, [0.08, 0.46], [-48, 0]);
@@ -283,7 +283,7 @@ export function TwoSoulsSection() {
             <img
               src="./images/bride-character.png"
               alt={`${bride.name} illustration`}
-              className="absolute left-[44%] bottom-[8%] z-10 h-[77%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
+              className="absolute left-[49%] bottom-[8%] z-10 h-[77%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
             />
             <img
               src="./images/groom-character.png"
