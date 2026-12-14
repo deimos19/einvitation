@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5EFE2;
+  --color-ivory-light: #FAF6ED;
+  --color-ivory-deep: #EAE0CC;
+  --color-champagne: #D7C4A0;
+  --color-gold: #B08D57;
+  --color-gold-light: #CBAE7B;
+  --color-gold-dark: #8A6B3B;
+  --color-burgundy: #7B263A;
+  --color-burgundy-dark: #5C1A29;
+  --color-burgundy-light: #94344B;
+  --color-walnut: #56352F;
+  --color-espresso: #302321;
+  --color-emerald: #273C32;
+
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5EFE2;
+    color: #302321;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F5EFE2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Handmade parchment paper texture overlay */
+.parchment-bg {
+  background-color: #F5EFE2;
+  background-image:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 252, 245, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 80%, rgba(215, 196, 160, 0.35) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(176, 141, 87, 0.06) 0%, transparent 75%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E");
+}
+
+/* Subtle Islamic 8-point geometric star lattice watermark */
+.islamic-lattice-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='0.6' stroke-opacity='0.14'%3E%3Cpolygon points='40,4 50,24 72,24 55,38 62,60 40,47 18,60 25,38 8,24 30,24'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Envelope embossed paper pattern */
+.envelope-emboss-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='0.55' stroke-opacity='0.18'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Antique gold foil text effect */
+.gold-foil-text {
+  background: linear-gradient(
+    135deg,
+    #8A6B3B 0%,
+    #B08D57 28%,
+    #DEC38E 50%,
+    #B08D57 72%,
+    #7A5C2E 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D perspective utilities for envelope */
+.perspective-1600 {
+  perspective: 1600px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Arabic RTL smoothing */
+.arabic-text {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.1;
+}
+
+/* Polaroid card shadow */
+.polaroid-shadow {
+  box-shadow:
+    0 12px 28px -8px rgba(48, 35, 33, 0.16),
+    0 4px 10px -2px rgba(48, 35, 33, 0.08);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F5EFE2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D7C4A0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B08D57;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
