@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
 
@@ -14,6 +14,24 @@ import { weddingConfig } from "../config/weddingConfig";
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
   const { groom, bride, invitation } = weddingConfig;
+
+  const petals = useMemo(
+    () => [
+      { id: 1, left: "12%", size: 11, sway: 18, rotStart: -15, rotDelta: 140, duration: 9.5, delay: 0.2, tone: "#F5C6CE" },
+      { id: 2, left: "24%", size: 13, sway: -22, rotStart: 20, rotDelta: -165, duration: 11.2, delay: 2.1, tone: "#F8D7DD" },
+      { id: 3, left: "36%", size: 10, sway: 15, rotStart: 45, rotDelta: 180, duration: 10.4, delay: 4.3, tone: "#EEB7C2" },
+      { id: 4, left: "48%", size: 12, sway: -16, rotStart: -30, rotDelta: 150, duration: 12.0, delay: 1.0, tone: "#F6CCD4" },
+      { id: 5, left: "61%", size: 11, sway: 20, rotStart: 10, rotDelta: -145, duration: 9.8, delay: 5.6, tone: "#F8D7DD" },
+      { id: 6, left: "73%", size: 14, sway: -19, rotStart: -40, rotDelta: 170, duration: 11.6, delay: 3.2, tone: "#F3C0C9" },
+      { id: 7, left: "86%", size: 10, sway: -14, rotStart: 25, rotDelta: -155, duration: 10.1, delay: 0.8, tone: "#F7D2D9" },
+      { id: 8, left: "18%", size: 12, sway: 24, rotStart: 60, rotDelta: -175, duration: 12.6, delay: 6.4, tone: "#F5C6CE" },
+      { id: 9, left: "42%", size: 9, sway: -12, rotStart: -10, rotDelta: 130, duration: 9.2, delay: 7.5, tone: "#F9DFE4" },
+      { id: 10, left: "56%", size: 13, sway: 17, rotStart: 35, rotDelta: -160, duration: 10.9, delay: 2.8, tone: "#EEB7C2" },
+      { id: 11, left: "68%", size: 10, sway: -20, rotStart: -25, rotDelta: 145, duration: 11.8, delay: 8.1, tone: "#F6CCD4" },
+      { id: 12, left: "81%", size: 12, sway: 15, rotStart: 15, rotDelta: 165, duration: 10.5, delay: 4.9, tone: "#F8D7DD" },
+    ],
+    []
+  );
 
   return (
     <section
@@ -52,12 +70,61 @@ export function HeroSection() {
           </div>
         )}
 
+        {/* Falling Light-Pink Rose Petals (fade smoothly at bottom) */}
+        {!prefersReducedMotion && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden z-10"
+          >
+            {petals.map((petal) => (
+              <motion.div
+                key={petal.id}
+                style={{ left: petal.left, width: petal.size, height: petal.size * 1.25 }}
+                initial={{ top: "-6%", opacity: 0 }}
+                animate={{
+                  top: ["-6%", "96%"],
+                  x: [0, petal.sway, -petal.sway * 0.55, petal.sway * 0.35],
+                  rotate: [petal.rotStart, petal.rotStart + petal.rotDelta],
+                  opacity: [0, 0.82, 0.78, 0.42, 0],
+                }}
+                transition={{
+                  duration: petal.duration,
+                  delay: petal.delay,
+                  repeat: Infinity,
+                  ease: "linear",
+                  times: [0, 0.12, 0.7, 0.88, 1],
+                }}
+                className="absolute"
+              >
+                <svg
+                  viewBox="0 0 20 24"
+                  fill="none"
+                  className="h-full w-full drop-shadow-[0_1px_2px_rgba(123,38,58,0.12)]"
+                >
+                  <path
+                    d="M10 1 C15 3, 19 8, 18 14 C17 19, 13 23, 9.5 23 C6 23, 2 19, 2 13 C2 7, 6 3, 10 1 Z"
+                    fill={petal.tone}
+                    fillOpacity="0.9"
+                  />
+                  <path
+                    d="M10 3 C12 7, 13 13, 10 21"
+                    stroke="#FFFFFF"
+                    strokeOpacity="0.45"
+                    strokeWidth="0.9"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </motion.div>
+            ))}
+          </div>
+        )}
+
         {/* Top Cartouche: Arabic Bismillah */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-x-0 top-[11.2%] flex items-center justify-center px-6"
+          className="absolute inset-x-0 top-[11.2%] z-20 flex items-center justify-center px-6"
         >
           <p
             lang="ar"
@@ -73,7 +140,7 @@ export function HeroSection() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
-          className="absolute inset-x-0 top-[41.5%] bottom-[11.5%] flex flex-col items-center justify-between text-center px-4"
+          className="absolute inset-x-0 top-[41.5%] bottom-[11.5%] z-20 flex flex-col items-center justify-between text-center px-4"
         >
           {/* Top Label: Wedding in Calligraphic Script */}
           <p className="mt-2 sm:mt-3 font-script text-[34px] sm:text-[42px] font-normal tracking-[0.03em] leading-none text-[#56352F]">
