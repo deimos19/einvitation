@@ -10,17 +10,17 @@
 
 export const weddingConfig = {
   groom: {
-    name: "Ajmal Rasheed",
+    name: "Ajmal",
     heroName: "Ajmal Rasheed",
-    fatherName: "Groom's Father Name",
-    title: "Son of Mr. & Mrs.",
+    fatherName: "Mr. Abdul Rasheed & Mrs. Shahubanath",
+    title: "S/o",
   },
 
   bride: {
-    name: "Sajna Sajeer",
+    name: "Sajna",
     heroName: "Sajna Sajeer",
-    fatherName: "Bride's Father Name",
-    title: "Daughter of Mr. & Mrs.",
+    fatherName: "Mr. Sajeer E & Mrs. Shakeela",
+    title: "D/o",
   },
 
   // Monogram initials stamped onto the burgundy wax seal & decorative crests

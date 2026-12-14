@@ -4,37 +4,21 @@ import { weddingConfig } from "./config/weddingConfig";
 import { EnvelopeIntro } from "./components/EnvelopeIntro";
 import { HeroSection } from "./components/HeroSection";
 import { TwoSoulsSection } from "./components/TwoSoulsSection";
-import { BismillahSection } from "./components/BismillahSection";
-import { QuranVerseSection } from "./components/QuranVerseSection";
 import { CoupleSection } from "./components/CoupleSection";
-import { WeddingAnnouncement } from "./components/WeddingAnnouncement";
-import { NikahDetails } from "./components/NikahDetails";
-import { WalimaDetails } from "./components/WalimaDetails";
-import { VenueSection } from "./components/VenueSection";
-import { PhotoGallery } from "./components/PhotoGallery";
-import { RSVPForm } from "./components/RSVPForm";
-import { ClosingDua } from "./components/ClosingDua";
-import { ShareInvitation } from "./components/ShareInvitation";
 import { MusicPlayer } from "./components/MusicPlayer";
-import { Footer } from "./components/Footer";
 
 export function App() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const { groom, bride, walima, gallery, rsvp } = weddingConfig;
+  const { groom, bride } = weddingConfig;
 
   useEffect(() => {
-    document.title = `${groom.name} & ${bride.name} — Nikah & Walima Invitation`;
-  }, [groom.name, bride.name]);
+    document.title = `${groom.heroName || groom.name} & ${bride.heroName || bride.name} — Wedding Invitation`;
+  }, [groom.heroName, groom.name, bride.heroName, bride.name]);
 
   const handleOpenComplete = () => {
     setIsEnvelopeOpen(true);
-    window.scrollTo({ top: 0, behavior: "auto" });
-  };
-
-  const handleReplayEnvelope = () => {
-    setIsEnvelopeOpen(false);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
@@ -69,20 +53,9 @@ export function App() {
             <main className="relative z-10">
               <HeroSection />
               <TwoSoulsSection />
-              <QuranVerseSection />
-              <BismillahSection />
               <CoupleSection />
-              <WeddingAnnouncement />
-              <NikahDetails />
-              <WalimaDetails />
-              <VenueSection />
-              <PhotoGallery />
-              <RSVPForm />
-              <ShareInvitation />
-              <ClosingDua />
             </main>
 
-            <Footer onReplayEnvelope={handleReplayEnvelope} />
             <MusicPlayer />
           </motion.div>
         )}
