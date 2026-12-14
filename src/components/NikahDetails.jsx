@@ -1,9 +1,9 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Calendar, Clock, MapPin, CalendarPlus, Sparkles } from "lucide-react";
 import { weddingConfig } from "../config/weddingConfig";
 import { formatWeddingDate, downloadICSFile } from "../utils/weddingHelpers";
 import { CornerArabesque } from "./Ornaments";
+import { DustReveal } from "./DustReveal";
 import { EventCountdown } from "./EventCountdown";
 
 /**
@@ -12,7 +12,6 @@ import { EventCountdown } from "./EventCountdown";
  * live countdown, and downloadable ICS calendar event.
  */
 export function NikahDetails() {
-  const prefersReducedMotion = useReducedMotion();
   const { nikah, groom, bride } = weddingConfig;
 
   if (!nikah?.enabled) return null;
@@ -36,13 +35,7 @@ export function NikahDetails() {
       aria-label="Nikah Ceremony Details"
       className="relative py-14 sm:py-20 px-4 sm:px-6"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.75, ease: "easeOut" }}
-        className="relative mx-auto rounded-sm border border-[#B08D57]/45 bg-[#FAF6ED]/95 px-5 py-10 sm:px-8 sm:py-12 text-center shadow-[0_20px_50px_-20px_rgba(48,35,33,0.18)]"
-      >
+      <DustReveal className="relative mx-auto rounded-sm border border-[#B08D57]/45 bg-[#FAF6ED]/95 px-5 py-10 sm:px-8 sm:py-12 text-center shadow-[0_20px_50px_-20px_rgba(48,35,33,0.18)]">
         <CornerArabesque position="top-left" className="absolute top-2.5 left-2.5" />
         <CornerArabesque position="top-right" className="absolute top-2.5 right-2.5" />
         <CornerArabesque position="bottom-left" className="absolute bottom-2.5 left-2.5" />
@@ -125,7 +118,7 @@ export function NikahDetails() {
             Save Nikah to Calendar (.ics)
           </button>
         </div>
-      </motion.div>
+      </DustReveal>
     </section>
   );
 }

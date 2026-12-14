@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
 import { MapPin, Navigation, ExternalLink, QrCode } from "lucide-react";
 import { weddingConfig } from "../config/weddingConfig";
 import { OrnamentalDivider } from "./Ornaments";
+import { DustReveal } from "./DustReveal";
 
 /**
  * Section 07 — Venue
@@ -11,7 +11,6 @@ import { OrnamentalDivider } from "./Ornaments";
  * Google Maps direction links, and locally generated QR code via qrcode.react.
  */
 export function VenueSection() {
-  const prefersReducedMotion = useReducedMotion();
   const { nikah, walima } = weddingConfig;
 
   const venues = [];
@@ -57,13 +56,7 @@ export function VenueSection() {
       aria-label="Venue & Directions"
       className="relative py-16 sm:py-24 px-4 sm:px-6"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.75, ease: "easeOut" }}
-        className="mx-auto max-w-4xl"
-      >
+      <DustReveal className="mx-auto max-w-4xl">
         <div className="text-center mb-10">
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#B08D57] font-medium">
             Location &amp; Navigation
@@ -196,7 +189,7 @@ export function VenueSection() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </DustReveal>
     </section>
   );
 }

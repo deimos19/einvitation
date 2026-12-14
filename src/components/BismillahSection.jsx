@@ -1,6 +1,6 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { OrnamentalDivider, CornerArabesque } from "./Ornaments";
+import { DustReveal } from "./DustReveal";
 import { weddingConfig } from "../config/weddingConfig";
 
 /**
@@ -9,8 +9,6 @@ import { weddingConfig } from "../config/weddingConfig";
  * ornamental divider, and welcoming editorial introduction.
  */
 export function BismillahSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="bismillah"
@@ -23,12 +21,7 @@ export function BismillahSection() {
         <CornerArabesque position="bottom-left" className="absolute bottom-2.5 left-2.5" />
         <CornerArabesque position="bottom-right" className="absolute bottom-2.5 right-2.5" />
 
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.75, ease: "easeOut" }}
-        >
+        <DustReveal>
           {/* Subtle top monogram seal badge */}
           <div className="mx-auto mb-6 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#B08D57]/50 bg-[#7B263A]/8 font-serif text-xs font-semibold tracking-widest text-[#7B263A]">
             {weddingConfig.initials}
@@ -54,7 +47,7 @@ export function BismillahSection() {
             to witness and bless a sacred covenant of love, companionship, and
             faith.
           </p>
-        </motion.div>
+        </DustReveal>
       </div>
     </section>
   );

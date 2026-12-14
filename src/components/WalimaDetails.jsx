@@ -1,16 +1,15 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Clock, MapPin, CalendarPlus, Utensils } from "lucide-react";
 import { weddingConfig } from "../config/weddingConfig";
 import { formatWeddingDate, downloadICSFile } from "../utils/weddingHelpers";
 import { CornerArabesque } from "./Ornaments";
+import { DustReveal } from "./DustReveal";
 
 /**
  * Section 06 — Walima Reception
  * Automatically hidden when weddingConfig.walima.enabled is false.
  */
 export function WalimaDetails() {
-  const prefersReducedMotion = useReducedMotion();
   const { walima, groom, bride } = weddingConfig;
 
   if (!walima?.enabled) return null;
@@ -34,13 +33,7 @@ export function WalimaDetails() {
       aria-label="Walima Reception Details"
       className="relative py-10 sm:py-16 px-4 sm:px-6"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.75, ease: "easeOut" }}
-        className="relative mx-auto rounded-sm border border-[#273C32]/30 bg-gradient-to-b from-[#FAF6ED] to-[#F3ECE0] px-5 py-10 sm:px-8 sm:py-12 text-center shadow-[0_20px_50px_-20px_rgba(39,60,50,0.14)]"
-      >
+      <DustReveal className="relative mx-auto rounded-sm border border-[#273C32]/30 bg-gradient-to-b from-[#FAF6ED] to-[#F3ECE0] px-5 py-10 sm:px-8 sm:py-12 text-center shadow-[0_20px_50px_-20px_rgba(39,60,50,0.14)]">
         <CornerArabesque position="top-left" className="absolute top-2.5 left-2.5" />
         <CornerArabesque position="top-right" className="absolute top-2.5 right-2.5" />
         <CornerArabesque position="bottom-left" className="absolute bottom-2.5 left-2.5" />
@@ -117,7 +110,7 @@ export function WalimaDetails() {
             Save Walima to Calendar (.ics)
           </button>
         </div>
-      </motion.div>
+      </DustReveal>
     </section>
   );
 }

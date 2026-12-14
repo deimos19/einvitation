@@ -1,27 +1,19 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { MihrabArchFrame, OrnamentalDivider } from "./Ornaments";
+import { DustReveal } from "./DustReveal";
 
 /**
  * Section 02 — Quranic Verse (Surah Ar-Rum 30:21)
  * Features an ornamental mihrab arch, Arabic calligraphy, and English translation.
  */
 export function QuranVerseSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="quran-verse"
       aria-label="Quranic Verse Surah Ar-Rum 30:21"
       className="relative py-14 sm:py-20 px-4 sm:px-6"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="mx-auto max-w-2xl"
-      >
+      <DustReveal className="mx-auto max-w-2xl">
         <MihrabArchFrame
           accentColor="#B08D57"
           className="parchment-bg rounded-t-[170px] rounded-b-sm border border-[#B08D57]/35 px-6 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-14 text-center shadow-[0_16px_40px_-16px_rgba(48,35,33,0.14)]"
@@ -46,7 +38,7 @@ export function QuranVerseSection() {
             Surah Ar-Rum (30:21)
           </footer>
         </MihrabArchFrame>
-      </motion.div>
+      </DustReveal>
     </section>
   );
 }

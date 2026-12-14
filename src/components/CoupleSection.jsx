@@ -1,7 +1,7 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
 import { OrnamentalDivider } from "./Ornaments";
+import { DustReveal } from "./DustReveal";
 
 /**
  * Section 03 — Couple Introduction
@@ -9,7 +9,6 @@ import { OrnamentalDivider } from "./Ornaments";
  * framed within a mihrab-inspired arch with optional couple photo or crest.
  */
 export function CoupleSection() {
-  const prefersReducedMotion = useReducedMotion();
   const { groom, bride, couplePhoto, initials } = weddingConfig;
 
   return (
@@ -18,13 +17,7 @@ export function CoupleSection() {
       aria-label="Couple Introduction"
       className="relative py-16 sm:py-24 px-4 sm:px-6"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="mx-auto max-w-4xl text-center"
-      >
+      <DustReveal className="mx-auto max-w-4xl text-center">
         <p className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.32em] text-[#7B263A]">
           Together With Their Families
         </p>
@@ -103,7 +96,7 @@ export function CoupleSection() {
         </div>
 
         <OrnamentalDivider className="mt-12" />
-      </motion.div>
+      </DustReveal>
     </section>
   );
 }

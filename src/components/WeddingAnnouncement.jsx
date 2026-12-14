@@ -1,13 +1,12 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
+import { DustReveal } from "./DustReveal";
 
 /**
  * Section 04 — Wedding Announcement
  * Editorial invitation message expressing gratitude and joy.
  */
 export function WeddingAnnouncement() {
-  const prefersReducedMotion = useReducedMotion();
   const { announcementHeading, announcementBody } = weddingConfig.invitation;
 
   return (
@@ -16,13 +15,7 @@ export function WeddingAnnouncement() {
       aria-label="Wedding Announcement"
       className="relative py-10 sm:py-16 px-4 sm:px-6"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
-        className="mx-auto max-w-2xl text-center"
-      >
+      <DustReveal className="mx-auto max-w-2xl text-center">
         <p className="text-[11px] uppercase tracking-[0.28em] text-[#B08D57] font-medium mb-3">
           Save the Date
         </p>
@@ -32,7 +25,7 @@ export function WeddingAnnouncement() {
         <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#56352F]">
           {announcementBody}
         </p>
-      </motion.div>
+      </DustReveal>
     </section>
   );
 }
