@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 import { WaxSeal } from "./WaxSeal";
-import { HeroSection } from "./HeroSection";
 
 /**
  * Reusable vector letterpress blind-embossed botanical vine motif.
@@ -24,12 +23,10 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
           </filter>
         </defs>
         <g filter="url(#debossReliefCorner)" stroke="#E3DAC7" fill="#EDE7D9">
-          {/* Graceful curving main stem */}
           <path d="M90 250 C78 195, 62 140, 42 75 C32 45, 22 25, 16 12" strokeWidth="1.6" fill="none" />
           <path d="M68 175 C94 156, 114 134, 134 106" strokeWidth="1.2" fill="none" />
           <path d="M52 115 C74 98, 92 78, 108 54" strokeWidth="1.1" fill="none" />
 
-          {/* Small leaves along stem */}
           <path d="M74 205 C56 196, 46 184, 52 174 C64 176, 74 188, 74 205 Z" strokeWidth="0.9" />
           <path d="M84 218 C102 208, 112 196, 106 186 C94 188, 84 200, 84 218 Z" strokeWidth="0.9" />
           <path d="M58 140 C40 132, 30 120, 36 110 C48 112, 58 124, 58 140 Z" strokeWidth="0.9" />
@@ -37,7 +34,6 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
           <path d="M40 82 C24 72, 18 60, 24 52 C35 55, 42 66, 40 82 Z" strokeWidth="0.9" />
           <path d="M82 88 C98 84, 108 74, 104 64 C92 66, 84 76, 82 88 Z" strokeWidth="0.9" />
 
-          {/* 5-petal embossed blossoms */}
           <g transform="translate(136,102)">
             <circle cx="0" cy="-9" r="5.5" strokeWidth="0.9" />
             <circle cx="8.5" cy="-3" r="5.5" strokeWidth="0.9" />
@@ -67,7 +63,6 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
     );
   }
 
-  // Tall vertical botanical vine for left & right envelope flaps
   return (
     <svg
       viewBox="0 0 180 620"
@@ -82,19 +77,16 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
         </filter>
       </defs>
       <g filter="url(#debossReliefTall)" stroke="#E3DAC7" fill="#EDE7D9">
-        {/* Main sweeping vertical stem */}
         <path
           d="M72 605 C64 520, 78 440, 68 355 C58 270, 76 190, 66 105 C60 65, 52 35, 42 14"
           strokeWidth="1.7"
           fill="none"
         />
-        {/* Secondary offshoots */}
         <path d="M68 485 C96 462, 118 432, 134 398" strokeWidth="1.2" fill="none" />
         <path d="M68 355 C40 326, 26 296, 20 264" strokeWidth="1.2" fill="none" />
         <path d="M68 232 C98 206, 118 176, 132 146" strokeWidth="1.15" fill="none" />
         <path d="M66 125 C42 102, 28 80, 22 56" strokeWidth="1.1" fill="none" />
 
-        {/* Leaves along the vine */}
         {[
           { x: 58, y: 540, rot: -32 },
           { x: 84, y: 515, rot: 36 },
@@ -115,7 +107,6 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
           />
         ))}
 
-        {/* Prominent 5-petal embossed flowers */}
         {[
           { x: 68, y: 342, s: 1.45 },
           { x: 132, y: 396, s: 0.9 },
@@ -134,7 +125,6 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
           </g>
         ))}
 
-        {/* Tiny embossed buds */}
         {[
           { x: 22, y: 262 },
           { x: 22, y: 54 },
@@ -156,84 +146,94 @@ function EmbossedBotanicalVine({ className = "", variant = "tall" }) {
 }
 
 /**
- * Full-screen phone-centric blind-embossed ivory envelope splash screen
- * with center olive-green wax seal (intertwined gold hearts) & "TAP TO OPEN".
+ * Full-screen phone-centric blind-embossed ivory envelope splash screen.
+ * Opens slowly and smoothly while fading in the live invitation directly underneath
+ * with zero flicker or transition seam.
  */
-export function EnvelopeIntro({ onOpenComplete }) {
+export function EnvelopeIntro({ onStartReveal, onOpenComplete }) {
   const prefersReducedMotion = useReducedMotion();
-  const [stage, setStage] = useState("sealed"); // "sealed" | "cracking" | "opening" | "revealing"
+  const [stage, setStage] = useState("sealed"); // "sealed" | "cracking" | "opening" | "fading"
+
+  // Lock page scroll while splash envelope is active
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
 
   useEffect(() => {
     if (stage === "cracking") {
       const t1 = setTimeout(
-        () => setStage("opening"),
-        prefersReducedMotion ? 120 : 480
+        () => {
+          setStage("opening");
+          onStartReveal?.();
+        },
+        prefersReducedMotion ? 100 : 620
       );
       return () => clearTimeout(t1);
     }
     if (stage === "opening") {
       const t2 = setTimeout(
-        () => setStage("revealing"),
-        prefersReducedMotion ? 120 : 900
+        () => setStage("fading"),
+        prefersReducedMotion ? 120 : 1750
       );
       return () => clearTimeout(t2);
     }
-    if (stage === "revealing") {
+    if (stage === "fading") {
       const t3 = setTimeout(
         () => onOpenComplete(),
-        prefersReducedMotion ? 160 : 520
+        prefersReducedMotion ? 150 : 650
       );
       return () => clearTimeout(t3);
     }
-  }, [stage, onOpenComplete, prefersReducedMotion]);
+  }, [stage, onStartReveal, onOpenComplete, prefersReducedMotion]);
 
   const handleOpen = () => {
     if (stage !== "sealed") return;
     if (prefersReducedMotion) {
-      setStage("revealing");
+      onStartReveal?.();
+      setStage("fading");
     } else {
       setStage("cracking");
     }
   };
 
-  const flapsOpen = stage === "opening" || stage === "revealing";
+  const handleSkip = () => {
+    onStartReveal?.();
+    setStage("fading");
+  };
+
+  const flapsOpen = stage === "opening" || stage === "fading";
+  const flapDuration = prefersReducedMotion ? 0.2 : 1.75;
+  const flapEase = [0.22, 1, 0.36, 1];
 
   return (
     <motion.div
       aria-label="Wedding Invitation Envelope Splash Screen"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeOut" } }}
-      className="fixed inset-0 z-50 flex justify-center bg-[#241A18] overflow-hidden"
+      animate={{ opacity: stage === "fading" ? 0 : 1 }}
+      transition={{ duration: prefersReducedMotion ? 0.2 : 0.65, ease: "easeInOut" }}
+      className="fixed inset-0 z-50 flex justify-center overflow-hidden pointer-events-auto"
     >
-      {/* Desktop Ambient Backdrop matching the main site */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 hidden sm:block"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(176,141,87,0.18)_0%,rgba(48,35,33,0.65)_45%,rgba(24,16,15,0.96)_100%)]" />
-        <div className="absolute inset-0 islamic-lattice-bg opacity-20" />
-      </div>
-
-      {/* Centered Phone-View Envelope Container */}
-      <div className="relative z-10 h-[100dvh] w-full max-w-[520px] sm:max-w-[580px] overflow-hidden perspective-1600 bg-[#EFE9DA] sm:border-x sm:border-[#B08D57]/35 sm:shadow-[0_0_100px_rgba(0,0,0,0.68)]">
-        {/* Inner Invitation Hero Revealed Behind the Opening Flaps */}
+      {/* Centered Phone-View Envelope Container aligned directly over the main invitation */}
+      <div className="relative h-[100dvh] w-full max-w-[520px] sm:max-w-[580px] overflow-hidden perspective-1600">
+        {/* Soft inner parchment mist that gradually clears so the live invitation fades in seamlessly */}
         <motion.div
-          animate={{
-            scale: flapsOpen ? 1 : 0.94,
-            opacity: flapsOpen ? 1 : 0.25,
-          }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0 overflow-hidden pointer-events-none"
-        >
-          <HeroSection />
-        </motion.div>
+          aria-hidden="true"
+          initial={{ opacity: 1 }}
+          animate={{ opacity: flapsOpen ? 0 : 1 }}
+          transition={{ duration: prefersReducedMotion ? 0.2 : 1.65, ease: "easeOut" }}
+          className="pointer-events-none absolute inset-0 bg-[#EFE9DA]"
+        />
 
         {/* Subtle Skip Button in Top Right */}
         {stage === "sealed" && (
           <button
             type="button"
-            onClick={onOpenComplete}
-            className="absolute right-4 top-4 z-40 rounded-full border border-[#B08D57]/40 bg-[#FAF6ED]/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#56352F]/75 backdrop-blur-sm transition hover:border-[#3E4E2B] hover:text-[#3E4E2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+            onClick={handleSkip}
+            className="absolute right-4 top-4 z-40 rounded-full border border-[#B08D57]/40 bg-[#FAF6ED]/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#56352F]/80 backdrop-blur-sm transition hover:border-[#3E4E2B] hover:text-[#3E4E2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
           >
             Skip
           </button>
@@ -244,11 +244,17 @@ export function EnvelopeIntro({ onOpenComplete }) {
           {/* LEFT FLAP */}
           <motion.div
             style={{ transformOrigin: "left center" }}
-            initial={{ rotateY: 0 }}
-            animate={{ rotateY: flapsOpen ? -155 : 0 }}
+            initial={{ rotateY: 0, opacity: 1 }}
+            animate={
+              flapsOpen
+                ? { rotateY: -158, opacity: [1, 1, 0] }
+                : { rotateY: 0, opacity: 1 }
+            }
             transition={{
-              duration: prefersReducedMotion ? 0.2 : 0.92,
-              ease: [0.4, 0, 0.2, 1],
+              duration: flapDuration,
+              delay: flapsOpen ? 0.14 : 0,
+              ease: flapEase,
+              opacity: { duration: flapDuration, times: [0, 0.58, 1] },
             }}
             className="pointer-events-none absolute inset-0 z-10 backface-hidden"
           >
@@ -281,11 +287,17 @@ export function EnvelopeIntro({ onOpenComplete }) {
           {/* RIGHT FLAP */}
           <motion.div
             style={{ transformOrigin: "right center" }}
-            initial={{ rotateY: 0 }}
-            animate={{ rotateY: flapsOpen ? 155 : 0 }}
+            initial={{ rotateY: 0, opacity: 1 }}
+            animate={
+              flapsOpen
+                ? { rotateY: 158, opacity: [1, 1, 0] }
+                : { rotateY: 0, opacity: 1 }
+            }
             transition={{
-              duration: prefersReducedMotion ? 0.2 : 0.92,
-              ease: [0.4, 0, 0.2, 1],
+              duration: flapDuration,
+              delay: flapsOpen ? 0.14 : 0,
+              ease: flapEase,
+              opacity: { duration: flapDuration, times: [0, 0.58, 1] },
             }}
             className="pointer-events-none absolute inset-0 z-10 backface-hidden"
           >
@@ -318,11 +330,17 @@ export function EnvelopeIntro({ onOpenComplete }) {
           {/* BOTTOM FLAP (with TAP TO OPEN below the center seal) */}
           <motion.div
             style={{ transformOrigin: "bottom center" }}
-            initial={{ rotateX: 0 }}
-            animate={{ rotateX: flapsOpen ? 168 : 0 }}
+            initial={{ rotateX: 0, opacity: 1 }}
+            animate={
+              flapsOpen
+                ? { rotateX: 168, opacity: [1, 1, 0] }
+                : { rotateX: 0, opacity: 1 }
+            }
             transition={{
-              duration: prefersReducedMotion ? 0.2 : 0.92,
-              ease: [0.4, 0, 0.2, 1],
+              duration: flapDuration,
+              delay: flapsOpen ? 0.18 : 0,
+              ease: flapEase,
+              opacity: { duration: flapDuration, times: [0, 0.58, 1] },
             }}
             className="absolute inset-0 z-20 backface-hidden"
           >
@@ -347,7 +365,6 @@ export function EnvelopeIntro({ onOpenComplete }) {
               />
             </svg>
 
-            {/* Symmetric embossed botanical vines on lower flap */}
             <EmbossedBotanicalVine
               variant="corner"
               className="absolute left-[14%] bottom-[2%] h-[28%] w-auto opacity-85"
@@ -357,7 +374,6 @@ export function EnvelopeIntro({ onOpenComplete }) {
               className="absolute right-[14%] bottom-[2%] h-[28%] w-auto -scale-x-100 opacity-85"
             />
 
-            {/* ^ TAP TO OPEN Prompt centered just below the wax seal */}
             {stage === "sealed" && (
               <motion.button
                 type="button"
@@ -381,11 +397,17 @@ export function EnvelopeIntro({ onOpenComplete }) {
           {/* TOP FLAP */}
           <motion.div
             style={{ transformOrigin: "top center" }}
-            initial={{ rotateX: 0 }}
-            animate={{ rotateX: flapsOpen ? -172 : 0 }}
+            initial={{ rotateX: 0, opacity: 1 }}
+            animate={
+              flapsOpen
+                ? { rotateX: -172, opacity: [1, 1, 0] }
+                : { rotateX: 0, opacity: 1 }
+            }
             transition={{
-              duration: prefersReducedMotion ? 0.2 : 0.92,
-              ease: [0.4, 0, 0.2, 1],
+              duration: flapDuration,
+              delay: flapsOpen ? 0.04 : 0,
+              ease: flapEase,
+              opacity: { duration: flapDuration, times: [0, 0.58, 1] },
             }}
             className="pointer-events-none absolute inset-0 z-30 backface-hidden"
           >
@@ -410,7 +432,6 @@ export function EnvelopeIntro({ onOpenComplete }) {
               />
             </svg>
 
-            {/* Symmetric embossed botanical vines on top flap */}
             <EmbossedBotanicalVine
               variant="corner"
               className="absolute left-[13%] top-[2%] h-[28%] w-auto -scale-y-100 opacity-85"
