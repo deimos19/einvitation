@@ -129,7 +129,7 @@ export function HeroSection() {
           <p
             lang="ar"
             dir="rtl"
-            className="arabic-text text-center text-[clamp(1.1rem,4.7vw,1.52rem)] leading-none font-bold gold-foil-text drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
+            className="arabic-text text-center text-[clamp(1.15rem,4.7vw,1.72rem)] leading-none font-bold gold-foil-text drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
           >
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </p>
@@ -143,22 +143,22 @@ export function HeroSection() {
           className="absolute inset-x-0 top-[41.5%] bottom-[11.5%] z-20 flex flex-col items-center justify-between text-center px-4"
         >
           {/* Top Label: Wedding in Calligraphic Script */}
-          <p className="mt-2 sm:mt-3 font-script text-[34px] sm:text-[42px] font-normal tracking-[0.03em] leading-none text-[#56352F]">
+          <p className="mt-2 sm:mt-3 font-script text-[36px] sm:text-[48px] font-normal tracking-[0.03em] leading-none text-[#56352F]">
             {invitation.heroLabel || "Wedding"}
           </p>
 
           {/* Center Couple Names */}
-          <div className="flex flex-col items-center w-full max-w-[80%] my-auto">
-            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] gold-foil-text text-[clamp(1.45rem,6.3vw,2.22rem)] leading-tight whitespace-nowrap drop-shadow-[0_1px_1px_rgba(138,107,59,0.18)]">
+          <div className="flex flex-col items-center w-full max-w-[82%] my-auto">
+            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] gold-foil-text text-[clamp(1.5rem,6.3vw,2.6rem)] leading-tight whitespace-nowrap drop-shadow-[0_1px_1px_rgba(138,107,59,0.18)]">
               {groom.heroName || groom.name}
             </h1>
 
             {/* Ornamental Gold Flourish + Ampersand */}
             <div
-              className="my-2.5 sm:my-3 flex items-center justify-center gap-3"
+              className="my-2.5 sm:my-3.5 flex items-center justify-center gap-3.5"
               aria-hidden="true"
             >
-              <svg width="44" height="14" viewBox="0 0 38 12" fill="none">
+              <svg width="48" height="14" viewBox="0 0 38 12" fill="none">
                 <path
                   d="M36 6 C28 6, 25 2, 18 2 C12 2, 10 8, 4 7 C2 6.5, 1 5, 2 4"
                   stroke="#B08D57"
@@ -167,11 +167,11 @@ export function HeroSection() {
                 />
                 <circle cx="19" cy="6" r="1.2" fill="#B08D57" />
               </svg>
-              <span className="font-serif text-[26px] sm:text-[32px] font-semibold gold-foil-text leading-none">
+              <span className="font-serif text-[28px] sm:text-[36px] font-semibold gold-foil-text leading-none">
                 &amp;
               </span>
               <svg
-                width="44"
+                width="48"
                 height="14"
                 viewBox="0 0 38 12"
                 fill="none"
@@ -187,7 +187,7 @@ export function HeroSection() {
               </svg>
             </div>
 
-            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] gold-foil-text text-[clamp(1.45rem,6.3vw,2.22rem)] leading-tight whitespace-nowrap drop-shadow-[0_1px_1px_rgba(138,107,59,0.18)]">
+            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] gold-foil-text text-[clamp(1.5rem,6.3vw,2.6rem)] leading-tight whitespace-nowrap drop-shadow-[0_1px_1px_rgba(138,107,59,0.18)]">
               {bride.heroName || bride.name}
             </h1>
           </div>
@@ -195,11 +195,11 @@ export function HeroSection() {
           {/* Bottom Date at Save-The-Date Position */}
           <div className="flex flex-col items-center w-full max-w-[82%]">
             <div
-              className="mb-3.5 flex items-center justify-center gap-2.5 w-44"
+              className="mb-4 flex items-center justify-center gap-3 w-48 sm:w-56"
               aria-hidden="true"
             >
               <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#B08D57]/75" />
-              <svg width="22" height="11" viewBox="0 0 24 12" fill="none">
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
                 <path
                   d="M12 1 L14.5 6 L12 11 L9.5 6 Z"
                   fill="#B08D57"
@@ -209,7 +209,7 @@ export function HeroSection() {
               <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#B08D57]/75" />
             </div>
 
-            <p className="font-serif text-[19px] sm:text-[23px] font-semibold tracking-[0.06em] text-[#9A7438]">
+            <p className="font-serif text-[21px] sm:text-[26px] font-semibold tracking-[0.06em] text-[#9A7438]">
               {invitation.heroDateText || "17th January 2027"}
             </p>
           </div>

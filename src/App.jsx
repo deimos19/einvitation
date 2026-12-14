@@ -39,7 +39,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#241A18] text-[#302321] relative overflow-x-hidden">
+    <div className="min-h-[100dvh] bg-[#241A18] text-[#302321] relative overflow-x-clip">
       {/* Desktop Ambient Stage Backdrop behind the centered phone-view invitation */}
       <div
         aria-hidden="true"
@@ -58,7 +58,7 @@ export function App() {
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative z-10 mx-auto w-full max-w-[440px] sm:max-w-[460px] min-h-[100dvh] parchment-bg sm:border-x sm:border-[#B08D57]/40 sm:shadow-[0_0_90px_rgba(0,0,0,0.65)]"
+            className="relative z-10 mx-auto w-full max-w-[520px] sm:max-w-[580px] min-h-[100dvh] parchment-bg sm:border-x sm:border-[#B08D57]/35 sm:shadow-[0_0_100px_rgba(0,0,0,0.68)]"
           >
             {/* Subtle lattice texture inside the centered invitation sheet */}
             <div

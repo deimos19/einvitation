@@ -49,16 +49,16 @@ export function EventCountdown({
           {label}
         </p>
       )}
-      <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+      <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="flex flex-col items-center justify-center rounded-sm border border-[#B08D57]/45 bg-[#FAF6ED] py-3 sm:py-4 px-1 shadow-[0_6px_18px_-10px_rgba(48,35,33,0.2)]"
+            className="flex flex-col items-center justify-center rounded-sm border border-[#B08D57]/45 bg-[#FAF6ED] py-3.5 sm:py-4.5 px-1 shadow-[0_6px_18px_-10px_rgba(48,35,33,0.2)]"
           >
-            <span className="font-serif text-2xl sm:text-4xl font-semibold tabular-nums text-[#7B263A]">
+            <span className="font-serif text-3xl sm:text-[42px] font-semibold tabular-nums text-[#7B263A]">
               {String(unit.value).padStart(2, "0")}
             </span>
-            <span className="mt-1 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.2em] text-[#56352F]">
+            <span className="mt-1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] text-[#56352F]">
               {unit.label}
             </span>
           </div>

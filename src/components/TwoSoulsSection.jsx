@@ -1,94 +1,256 @@
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef, useMemo } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useReducedMotion,
+} from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
 import { EventCountdown } from "./EventCountdown";
 
 /**
- * Section immediately following the Hero:
- * - Illustrated Bride (left) & Groom (right) with transparent backgrounds
- * - "Two Souls" / "One Destiny"
- * - Horizontal rule (<hr />)
- * - "Dear Friends and Family" / "Join us and celebrate on our big day."
- * - "The Celebration Begins In" + Live Countdown
+ * Scroll-choreographed "Two Souls / One Destiny" section:
+ * 1. Initial state: Girl on left, Boy (taller) on right, "Two Souls" centered below.
+ * 2. Scroll progress: Girl glides smoothly to stand beside Boy on the right;
+ *    "Two Souls" glides up-left into where the Girl stood; "One Destiny" appears beneath it.
+ * 3. Next: <hr /> expands, "Dear Friends and Family / Join us and celebrate on our big day."
+ *    materializes from a golden dust transform animation, followed by "The Celebration Begins In" countdown.
  */
 export function TwoSoulsSection() {
   const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef(null);
   const { nikah, groom, bride } = weddingConfig;
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start 80%", "end 95%"],
+  });
+
+  // Smooth spring physics so scroll scrubbing feels silky even on notched mouse wheels
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 24,
+    restDelta: 0.001,
+  });
+
+  // 1. Girl moves from Left (8%) to beside Boy (48.5%)
+  const girlLeft = useTransform(smoothProgress, [0.08, 0.46], ["8%", "48.5%"]);
+
+  // 2. "Two Souls" moves from bottom-center (left: 50%, top: 89%) to left column (left: 24%, top: 43%)
+  const titleLeft = useTransform(smoothProgress, [0.08, 0.46], ["50%", "24%"]);
+  const titleTop = useTransform(smoothProgress, [0.08, 0.46], ["89%", "42%"]);
+
+  // 3. "One Destiny" appears immediately as "Two Souls" reaches the left spot
+  const destinyOpacity = useTransform(smoothProgress, [0.43, 0.56], [0, 1]);
+  const destinyY = useTransform(smoothProgress, [0.43, 0.56], [12, 0]);
+
+  // 4. Horizontal rule expands
+  const hrScale = useTransform(smoothProgress, [0.54, 0.68], [0, 1]);
+  const hrOpacity = useTransform(smoothProgress, [0.54, 0.65], [0, 1]);
+
+  // 5. "Dear Friends and Family" coalesces from dust
+  const dustOpacity = useTransform(smoothProgress, [0.60, 0.78], [0, 1]);
+  const dustScale = useTransform(smoothProgress, [0.60, 0.78], [0.92, 1]);
+  const dustBlur = useTransform(
+    smoothProgress,
+    [0.60, 0.78],
+    ["blur(12px)", "blur(0px)"]
+  );
+  const dustLetterSpacing = useTransform(
+    smoothProgress,
+    [0.60, 0.78],
+    ["0.18em", "0.01em"]
+  );
+  // Dust particles peak mid-materialization then fade cleanly
+  const dustParticlesOpacity = useTransform(
+    smoothProgress,
+    [0.56, 0.67, 0.80],
+    [0, 0.95, 0]
+  );
+  const dustParticlesScale = useTransform(
+    smoothProgress,
+    [0.56, 0.80],
+    [1.25, 0.55]
+  );
+
+  // 6. Countdown fades in below
+  const countdownOpacity = useTransform(smoothProgress, [0.74, 0.90], [0, 1]);
+  const countdownY = useTransform(smoothProgress, [0.74, 0.90], [20, 0]);
+
+  const dustMotes = useMemo(
+    () =>
+      Array.from({ length: 18 }, (_, i) => ({
+        id: i,
+        left: `${10 + ((i * 19) % 80)}%`,
+        top: `${12 + ((i * 29) % 76)}%`,
+        size: (i % 3) + 2.5,
+      })),
+    []
+  );
+
+  // Accessible reduced-motion fallback renders the settled composition immediately
+  if (prefersReducedMotion) {
+    return (
+      <section
+        id="two-souls"
+        aria-label="Two Souls One Destiny"
+        className="relative py-14 px-5 sm:px-8 text-center"
+      >
+        <div className="mx-auto max-w-lg">
+          <div className="relative mx-auto w-full aspect-[10/8.4] mb-6">
+            <div className="absolute left-[24%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-[40%] text-center">
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#7B263A]">
+                Two Souls
+              </p>
+              <h2 className="mt-1 font-script text-4xl sm:text-5xl leading-tight gold-foil-text">
+                One Destiny
+              </h2>
+            </div>
+            <img
+              src="./images/bride-character.png"
+              alt={`${bride.name} illustration`}
+              className="absolute left-[48.5%] bottom-[12%] h-[58%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
+            />
+            <img
+              src="./images/groom-character.png"
+              alt={`${groom.name} illustration`}
+              className="absolute right-[4%] bottom-[12%] h-[72%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
+            />
+          </div>
+
+          <hr className="mx-auto my-5 h-[1px] w-48 border-0 bg-gradient-to-r from-transparent via-[#B08D57]/80 to-transparent" />
+
+          <div className="space-y-2">
+            <p className="font-serif text-2xl sm:text-3xl font-semibold text-[#302321]">
+              Dear Friends and Family
+            </p>
+            <p className="text-sm sm:text-base text-[#56352F]">
+              Join us and celebrate on our big day.
+            </p>
+          </div>
+
+          <EventCountdown
+            date={nikah.date}
+            time={nikah.time}
+            label="The Celebration Begins In"
+          />
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
+      ref={containerRef}
       id="two-souls"
       aria-label="Two Souls One Destiny"
-      className="relative py-12 sm:py-16 px-4 sm:px-6 text-center"
+      className="relative h-[185vh] px-4 sm:px-7"
     >
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.75, ease: "easeOut" }}
-        className="mx-auto max-w-md"
-      >
-        {/* Couple Illustrations: Girl on Left, Boy on Right */}
-        <div className="relative mx-auto mb-7 flex items-end justify-center gap-2 sm:gap-3 pt-2">
-          {/* Soft warm floor shadow beneath couple */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-2 left-1/2 h-4 w-64 -translate-x-1/2 rounded-full bg-[#302321]/18 blur-md"
+      <div className="sticky top-6 sm:top-10 flex min-h-[84vh] flex-col items-center justify-center py-8 text-center">
+        <div className="w-full">
+          {/* Proportional Choreography Stage (10 : 8.4 aspect ratio) */}
+          <div className="relative mx-auto w-full aspect-[10/8.4] overflow-visible">
+            {/* Soft floor glow under the couple */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-[12%] right-[3%] h-4 w-[48%] rounded-full bg-[#302321]/14 blur-md"
+            />
+
+            {/* Girl (shorter than boy) - starts on left, glides smoothly beside boy */}
+            <motion.img
+              src="./images/bride-character.png"
+              alt={`${bride.name} illustration`}
+              style={{ left: girlLeft }}
+              className="pointer-events-none absolute bottom-[15%] z-10 h-[58%] w-auto object-contain drop-shadow-[0_10px_18px_rgba(48,35,33,0.18)]"
+            />
+
+            {/* Boy (taller than girl) - stands on right */}
+            <img
+              src="./images/groom-character.png"
+              alt={`${groom.name} illustration`}
+              className="pointer-events-none absolute right-[4%] bottom-[15%] z-10 h-[72%] w-auto object-contain drop-shadow-[0_10px_18px_rgba(48,35,33,0.18)]"
+            />
+
+            {/* "Two Souls" + "One Destiny" moving block */}
+            <motion.div
+              style={{ left: titleLeft, top: titleTop }}
+              className="absolute z-20 w-[44%] -translate-x-1/2 -translate-y-1/2 text-center"
+            >
+              <p className="text-[11px] sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#7B263A] whitespace-nowrap">
+                Two Souls
+              </p>
+
+              <motion.h2
+                style={{ opacity: destinyOpacity, y: destinyY }}
+                className="mt-1 font-script text-[34px] sm:text-[46px] font-normal leading-none gold-foil-text whitespace-nowrap"
+              >
+                One Destiny
+              </motion.h2>
+            </motion.div>
+          </div>
+
+          {/* Horizontal Rule */}
+          <motion.hr
+            style={{ scaleX: hrScale, opacity: hrOpacity }}
+            className="mx-auto mt-1 mb-5 h-[1px] w-48 sm:w-56 origin-center border-0 bg-gradient-to-r from-transparent via-[#B08D57]/85 to-transparent"
           />
 
-          <motion.img
-            src="./images/bride-character.png"
-            alt={`${bride.name} illustration`}
-            loading="lazy"
-            initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative z-10 h-[235px] sm:h-[265px] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
-          />
+          {/* "Dear Friends and Family" Dust-Transform Portion */}
+          <div className="relative mx-auto max-w-md py-1">
+            {/* Swirling Golden Dust Particles */}
+            <motion.div
+              aria-hidden="true"
+              style={{
+                opacity: dustParticlesOpacity,
+                scale: dustParticlesScale,
+              }}
+              className="pointer-events-none absolute inset-0"
+            >
+              {dustMotes.map((mote) => (
+                <span
+                  key={mote.id}
+                  style={{
+                    left: mote.left,
+                    top: mote.top,
+                    width: mote.size,
+                    height: mote.size,
+                  }}
+                  className="absolute rounded-full bg-[#C9A66B] shadow-[0_0_10px_rgba(176,141,87,0.85)]"
+                />
+              ))}
+            </motion.div>
 
-          <motion.img
-            src="./images/groom-character.png"
-            alt={`${groom.name} illustration`}
-            loading="lazy"
-            initial={prefersReducedMotion ? false : { opacity: 0, x: 12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative z-10 h-[245px] sm:h-[275px] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
-          />
+            <motion.div
+              style={{
+                opacity: dustOpacity,
+                scale: dustScale,
+                filter: dustBlur,
+              }}
+              className="space-y-1.5"
+            >
+              <motion.p
+                style={{ letterSpacing: dustLetterSpacing }}
+                className="font-serif text-2xl sm:text-[30px] font-semibold text-[#302321]"
+              >
+                Dear Friends and Family
+              </motion.p>
+              <p className="text-sm sm:text-base text-[#56352F] leading-relaxed">
+                Join us and celebrate on our big day.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* "The Celebration Begins In" Countdown */}
+          <motion.div style={{ opacity: countdownOpacity, y: countdownY }}>
+            <EventCountdown
+              date={nikah.date}
+              time={nikah.time}
+              label="The Celebration Begins In"
+            />
+          </motion.div>
         </div>
-
-        {/* Two Souls / One Destiny */}
-        <div className="space-y-1">
-          <p className="text-xs sm:text-[13px] font-semibold uppercase tracking-[0.3em] text-[#7B263A]">
-            Two Souls
-          </p>
-          <h2 className="font-script text-4xl sm:text-[44px] font-normal leading-tight gold-foil-text">
-            One Destiny
-          </h2>
-        </div>
-
-        {/* Horizontal Rule */}
-        <hr className="mx-auto my-5 h-[1px] w-44 border-0 bg-gradient-to-r from-transparent via-[#B08D57]/80 to-transparent" />
-
-        {/* Dear Friends and Family / Join us */}
-        <div className="space-y-1.5">
-          <p className="font-serif text-xl sm:text-2xl font-semibold text-[#302321]">
-            Dear Friends and Family
-          </p>
-          <p className="text-sm sm:text-base text-[#56352F] leading-relaxed">
-            Join us and celebrate on our big day.
-          </p>
-        </div>
-
-        {/* The Celebration Begins In + Countdown */}
-        <EventCountdown
-          date={nikah.date}
-          time={nikah.time}
-          label="The Celebration Begins In"
-        />
-      </motion.div>
+      </div>
     </section>
   );
 }
