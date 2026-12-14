@@ -34,12 +34,12 @@ export function TwoSoulsSection() {
     restDelta: 0.001,
   });
 
-  // 1. Girl moves from Left (8%) to beside Boy (48.5%)
-  const girlLeft = useTransform(smoothProgress, [0.08, 0.46], ["8%", "48.5%"]);
+  // 1. Girl moves from Left (6%) to beside Boy (41.5%)
+  const girlLeft = useTransform(smoothProgress, [0.08, 0.46], ["6%", "41.5%"]);
 
-  // 2. "Two Souls" moves from bottom-center (left: 50%, top: 89%) to left column (left: 24%, top: 43%)
-  const titleLeft = useTransform(smoothProgress, [0.08, 0.46], ["50%", "24%"]);
-  const titleTop = useTransform(smoothProgress, [0.08, 0.46], ["89%", "42%"]);
+  // 2. "Two Souls" moves from bottom-center (left: 50%, top: 92%) to left column (left: 20.5%, top: 44%)
+  const titleLeft = useTransform(smoothProgress, [0.08, 0.46], ["50%", "20.5%"]);
+  const titleTop = useTransform(smoothProgress, [0.08, 0.46], ["92%", "44%"]);
 
   // 3. "One Destiny" appears immediately as "Two Souls" reaches the left spot
   const destinyOpacity = useTransform(smoothProgress, [0.43, 0.56], [0, 1]);
@@ -98,9 +98,9 @@ export function TwoSoulsSection() {
         className="relative py-14 px-5 sm:px-8 text-center"
       >
         <div className="mx-auto max-w-lg">
-          <div className="relative mx-auto w-full aspect-[10/8.4] mb-6">
-            <div className="absolute left-[24%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-[40%] text-center">
-              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#7B263A]">
+          <div className="relative mx-auto w-full aspect-[10/8.6] mb-6">
+            <div className="absolute left-[20.5%] top-[44%] -translate-x-1/2 -translate-y-1/2 w-[38%] text-center">
+              <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#7B263A]">
                 Two Souls
               </p>
               <h2 className="mt-1 font-script text-4xl sm:text-5xl leading-tight gold-foil-text">
@@ -110,12 +110,12 @@ export function TwoSoulsSection() {
             <img
               src="./images/bride-character.png"
               alt={`${bride.name} illustration`}
-              className="absolute left-[48.5%] bottom-[12%] h-[58%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
+              className="absolute left-[41.5%] bottom-[12%] h-[71%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
             />
             <img
               src="./images/groom-character.png"
               alt={`${groom.name} illustration`}
-              className="absolute right-[4%] bottom-[12%] h-[72%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
+              className="absolute right-[2%] bottom-[12%] h-[82%] w-auto object-contain drop-shadow-[0_8px_14px_rgba(48,35,33,0.16)]"
             />
           </div>
 
@@ -149,33 +149,33 @@ export function TwoSoulsSection() {
     >
       <div className="sticky top-6 sm:top-10 flex min-h-[84vh] flex-col items-center justify-center py-8 text-center">
         <div className="w-full">
-          {/* Proportional Choreography Stage (10 : 8.4 aspect ratio) */}
-          <div className="relative mx-auto w-full aspect-[10/8.4] overflow-visible">
+          {/* Proportional Choreography Stage (10 : 8.6 aspect ratio) */}
+          <div className="relative mx-auto w-full aspect-[10/8.6] overflow-visible">
             {/* Soft floor glow under the couple */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[12%] right-[3%] h-4 w-[48%] rounded-full bg-[#302321]/14 blur-md"
+              className="pointer-events-none absolute bottom-[9%] right-[1%] h-5 w-[56%] rounded-full bg-[#302321]/14 blur-md"
             />
 
-            {/* Girl (shorter than boy) - starts on left, glides smoothly beside boy */}
+            {/* Girl (slightly shorter than boy) - starts on left, glides smoothly beside boy */}
             <motion.img
               src="./images/bride-character.png"
               alt={`${bride.name} illustration`}
               style={{ left: girlLeft }}
-              className="pointer-events-none absolute bottom-[15%] z-10 h-[58%] w-auto object-contain drop-shadow-[0_10px_18px_rgba(48,35,33,0.18)]"
+              className="pointer-events-none absolute bottom-[12%] z-10 h-[71%] w-auto object-contain drop-shadow-[0_10px_18px_rgba(48,35,33,0.18)]"
             />
 
-            {/* Boy (taller than girl) - stands on right */}
+            {/* Boy (slightly taller than girl) - stands on right */}
             <img
               src="./images/groom-character.png"
               alt={`${groom.name} illustration`}
-              className="pointer-events-none absolute right-[4%] bottom-[15%] z-10 h-[72%] w-auto object-contain drop-shadow-[0_10px_18px_rgba(48,35,33,0.18)]"
+              className="pointer-events-none absolute right-[2%] bottom-[12%] z-10 h-[82%] w-auto object-contain drop-shadow-[0_10px_18px_rgba(48,35,33,0.18)]"
             />
 
             {/* "Two Souls" + "One Destiny" moving block */}
             <motion.div
               style={{ left: titleLeft, top: titleTop }}
-              className="absolute z-20 w-[44%] -translate-x-1/2 -translate-y-1/2 text-center"
+              className="absolute z-20 w-[38%] -translate-x-1/2 -translate-y-1/2 text-center"
             >
               <p className="text-[11px] sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#7B263A] whitespace-nowrap">
                 Two Souls
