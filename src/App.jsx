@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "./config/weddingConfig";
 import { EnvelopeIntro } from "./components/EnvelopeIntro";
 import { HeroSection } from "./components/HeroSection";
+import { TwoSoulsSection } from "./components/TwoSoulsSection";
 import { BismillahSection } from "./components/BismillahSection";
 import { QuranVerseSection } from "./components/QuranVerseSection";
 import { CoupleSection } from "./components/CoupleSection";
@@ -67,6 +68,7 @@ export function App() {
 
             <main className="relative z-10">
               <HeroSection />
+              <TwoSoulsSection />
               <QuranVerseSection />
               <BismillahSection />
               <CoupleSection />

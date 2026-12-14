@@ -4,7 +4,11 @@ import { calculateTimeRemaining } from "../utils/weddingHelpers";
 /**
  * Live dynamic wedding countdown (DAYS | HOURS | MINUTES | SECONDS).
  */
-export function EventCountdown({ date, time }) {
+export function EventCountdown({
+  date,
+  time,
+  label = "Counting Down to the Nikah",
+}) {
   const [remaining, setRemaining] = useState(() =>
     calculateTimeRemaining(date, time)
   );
@@ -40,9 +44,11 @@ export function EventCountdown({ date, time }) {
       role="timer"
       aria-label="Countdown to the Nikah Ceremony"
     >
-      <p className="mb-3 text-[11px] uppercase tracking-[0.26em] text-[#56352F]/80">
-        Counting Down to the Nikah
-      </p>
+      {label && (
+        <p className="mb-3 text-[11px] uppercase tracking-[0.26em] text-[#56352F]/80">
+          {label}
+        </p>
+      )}
       <div className="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
         {units.map((unit) => (
           <div
