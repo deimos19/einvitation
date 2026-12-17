@@ -119,17 +119,17 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* Top Cartouche: Uploaded Thuluth Bismillah Calligraphy in Antique Gold */}
+        {/* Top Cartouche: Centered Thuluth Bismillah Calligraphy inside measured cartouche bounds */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-x-0 top-[10.4%] h-[7.2%] z-20 flex items-center justify-center px-6"
+          className="absolute left-[29.5%] right-[29.5%] top-[9.8%] h-[9.8%] z-20 flex items-center justify-center"
         >
           <img
             src="./images/bismillah-calligraphy.png"
             alt="Bismillahir Rahmanir Rahim"
-            className="h-full w-auto object-contain drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
+            className="max-h-[82%] max-w-[88%] h-auto w-auto object-contain drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
           />
         </motion.div>
 
