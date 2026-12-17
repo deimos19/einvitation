@@ -119,20 +119,18 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* Top Cartouche: Arabic Bismillah */}
+        {/* Top Cartouche: Uploaded Thuluth Bismillah Calligraphy in Antique Gold */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-x-0 top-[11.2%] z-20 flex items-center justify-center px-6"
+          className="absolute inset-x-0 top-[10.4%] h-[7.2%] z-20 flex items-center justify-center px-6"
         >
-          <p
-            lang="ar"
-            dir="rtl"
-            className="arabic-text text-center text-[clamp(1.15rem,4.7vw,1.72rem)] leading-none font-bold gold-foil-text drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
-          >
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </p>
+          <img
+            src="./images/bismillah-calligraphy.png"
+            alt="Bismillahir Rahmanir Rahim"
+            className="h-full w-auto object-contain drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
+          />
         </motion.div>
 
         {/* Wide Center Arch Minimal Wording */}
