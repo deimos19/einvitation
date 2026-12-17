@@ -87,7 +87,7 @@ function FamilyCard({
     <DustReveal delay={delay}>
       <div className="relative mx-auto w-full pt-4">
         {/* Main Scalloped Card Container */}
-        <div className="relative rounded-2xl border-[1.5px] border-[#B08D57]/80 bg-gradient-to-b from-[#FBF7EE] to-[#F3EBD8] px-5 pt-11 pb-8 sm:px-8 sm:pt-12 sm:pb-9 text-center">
+        <div className="relative rounded-2xl border-[1.5px] border-[#B08D57]/80 bg-[#FBF7EE]/92 px-5 pt-11 pb-8 sm:px-8 sm:pt-12 sm:pb-9 text-center backdrop-blur-[3px]">
           {/* Subtle inner hairline border */}
           <div className="pointer-events-none absolute inset-1.5 rounded-[12px] border border-[#B08D57]/25" />
 
@@ -117,9 +117,9 @@ function FamilyCard({
 
           <CardInnerWatermarks />
 
-          {/* Script Name */}
+          {/* Script Name (Alex Brush gives flowing cursive capital A & S) */}
           <div className="relative z-10">
-            <h3 className="font-script text-[54px] sm:text-[66px] font-normal leading-none text-[#364526]">
+            <h3 className="font-couple text-[58px] sm:text-[70px] font-normal leading-none text-[#364526]">
               {name}
             </h3>
 
@@ -165,17 +165,22 @@ export function CoupleSection() {
     <section
       id="couple"
       aria-label="The Groom and The Bride"
-      className="relative overflow-hidden py-12 sm:py-16 px-5 sm:px-8"
+      className="relative overflow-hidden py-14 sm:py-18 px-5 sm:px-8"
     >
-      {/* Subtle geometric lattice corner accents */}
+      {/* Matching Scenic Islamic Arch & Palm Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rotate-12 islamic-lattice-bg opacity-50 [mask-image:radial-gradient(circle,black_30%,transparent_75%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-12 -bottom-12 h-48 w-48 -rotate-12 islamic-lattice-bg opacity-50 [mask-image:radial-gradient(circle,black_30%,transparent_75%)]"
-      />
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <img
+          src="./images/couple-bg.jpg"
+          alt=""
+          loading="lazy"
+          className="h-full w-full object-cover object-center opacity-95"
+        />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F5EFE2] via-[#F5EFE2]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F5EFE2] via-[#F5EFE2]/80 to-transparent" />
+      </div>
 
       {/* Top Intertwined Rings Medallion Header */}
       <DustReveal className="relative z-20 mb-8 flex items-center justify-center gap-3">
