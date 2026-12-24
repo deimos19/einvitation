@@ -168,6 +168,11 @@ export const weddingConfig = {
     url: "./audio/Mangal Rang From Ramayana (mp3cut.net).mp3.mpeg",
   },
 
+  share: {
+    title: "💍✨Ajmal weds Sajna✨💍",
+    description: "you are lovingly invited to join us on our special day❤️",
+  },
+
   theme: {
     primary: "#F6EFE2", // Ivory
     champagne: "#D7C4A0", // Champagne

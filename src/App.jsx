@@ -18,11 +18,13 @@ export function App() {
   const audioRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const { groom, bride, music } = weddingConfig;
+  const { groom, bride, music, share } = weddingConfig;
 
   useEffect(() => {
-    document.title = `${groom.heroName || groom.name} & ${bride.heroName || bride.name} — Wedding Invitation`;
-  }, [groom.heroName, groom.name, bride.heroName, bride.name]);
+    document.title =
+      share?.title ||
+      `${groom.heroName || groom.name} & ${bride.heroName || bride.name} — Wedding Invitation`;
+  }, [share?.title, groom.heroName, groom.name, bride.heroName, bride.name]);
 
   useEffect(() => {
     return () => {
