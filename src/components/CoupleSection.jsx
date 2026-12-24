@@ -1,6 +1,14 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
 import { DustReveal } from "./DustReveal";
+
+const COUPLE_PETALS = [
+  { id: 1, left: "8%", top: "24%", rotate: -22, size: 10 },
+  { id: 2, left: "88%", top: "36%", rotate: 34, size: 11 },
+  { id: 3, left: "11%", top: "74%", rotate: 18, size: 9 },
+  { id: 4, left: "86%", top: "82%", rotate: -28, size: 10 },
+];
 
 /**
  * Subtle inner card SVG watermark: coconut palms (left) & mosque domes (right).
@@ -69,12 +77,50 @@ function CardInnerWatermarks() {
  * Reusable scalloped-top cream card with Royal Crimson header arch,
  * flowing Alex Brush script name, gold diamond divider, and parent lineage.
  */
-function FamilyCard({ badgeLabel, name, lineage, delay = 0 }) {
+function FamilyCard({
+  badgeLabel,
+  name,
+  lineage,
+  roseSide = "left",
+  reducedMotion = false,
+  delay = 0,
+}) {
   return (
     <DustReveal delay={delay}>
       <div className="relative mx-auto w-full pt-5">
         <div className="relative rounded-2xl border-[1.5px] border-[#7A111B]/60 bg-[#FAF5EA]/92 px-5 pt-12 pb-8 sm:px-8 sm:pt-14 sm:pb-9 text-center backdrop-blur-[3px]">
           <div className="pointer-events-none absolute inset-1.5 rounded-[12px] border border-[#B08D57]/30" />
+
+          {/* Delicate wind-swaying crimson rose corner accent on each card */}
+          <motion.img
+            src="./images/floral-branch.png"
+            alt=""
+            aria-hidden="true"
+            style={{
+              transformOrigin:
+                roseSide === "left" ? "bottom left" : "bottom right",
+            }}
+            animate={
+              reducedMotion
+                ? undefined
+                : {
+                    rotate:
+                      roseSide === "left"
+                        ? [0, 2.2, -1.0, 1.5, 0]
+                        : [0, -2.2, 1.0, -1.5, 0],
+                  }
+            }
+            transition={{
+              duration: roseSide === "left" ? 6.4 : 7.0,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className={
+              roseSide === "left"
+                ? "pointer-events-none absolute -left-3 -bottom-3 z-10 w-[76px] sm:w-[92px] h-auto -rotate-12 object-contain opacity-90"
+                : "pointer-events-none absolute -right-3 -bottom-3 z-10 w-[76px] sm:w-[92px] h-auto -scale-x-100 rotate-12 object-contain opacity-90"
+            }
+          />
 
           {/* Top Royal Crimson Arch Tab */}
           <div className="absolute left-1/2 -top-4 -translate-x-1/2 z-20 flex items-center justify-center w-[210px] sm:w-[240px] h-[38px]">
@@ -144,6 +190,7 @@ function FamilyCard({ badgeLabel, name, lineage, delay = 0 }) {
  * so headings never overlap the top mashrabiya corner arches.
  */
 export function CoupleSection() {
+  const prefersReducedMotion = useReducedMotion();
   const { groom, bride } = weddingConfig;
 
   return (
@@ -166,6 +213,69 @@ export function CoupleSection() {
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F6EFE2] via-[#F6EFE2]/70 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F6EFE2] via-[#F6EFE2]/80 to-transparent" />
       </div>
+
+      {/* Outer Wind-Swaying Crimson Rose Branches */}
+      <motion.img
+        src="./images/floral-branch.png"
+        alt=""
+        aria-hidden="true"
+        style={{ transformOrigin: "top left" }}
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { rotate: [0, 2.3, -1.1, 1.6, 0], x: [0, 3, -1, 0] }
+        }
+        transition={{ duration: 6.8, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -left-6 -top-3 z-10 w-[145px] sm:w-[180px] h-auto object-contain"
+      />
+      <motion.img
+        src="./images/floral-branch.png"
+        alt=""
+        aria-hidden="true"
+        style={{ transformOrigin: "bottom right" }}
+        animate={
+          prefersReducedMotion
+            ? undefined
+            : { rotate: [0, -2.1, 1.1, -1.5, 0], x: [0, -3, 1, 0] }
+        }
+        transition={{ duration: 7.4, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -right-6 -bottom-3 z-10 w-[150px] sm:w-[185px] h-auto -scale-x-100 rotate-12 object-contain"
+      />
+
+      {/* Subtle Floating Rose Petals in Wind */}
+      {COUPLE_PETALS.map((p) => (
+        <motion.svg
+          key={p.id}
+          viewBox="0 0 20 14"
+          aria-hidden="true"
+          style={{
+            left: p.left,
+            top: p.top,
+            width: p.size,
+            height: p.size * 0.7,
+          }}
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  y: [0, 4, 0],
+                  x: [0, p.id % 2 === 0 ? -4 : 4, 0],
+                  rotate: [p.rotate, p.rotate + 10, p.rotate],
+                }
+          }
+          transition={{
+            duration: 5.2 + p.id * 0.6,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="pointer-events-none absolute z-10 opacity-75"
+        >
+          <path
+            d="M2 8 C5 2, 13 1, 18 6 C15 12, 7 13, 2 8 Z"
+            fill="#8B131F"
+          />
+        </motion.svg>
+      ))}
 
       {/* Top Intertwined Rings Medallion Header (clearly below top border) */}
       <DustReveal className="relative z-20 mb-9 flex items-center justify-center gap-3">
@@ -194,6 +304,8 @@ export function CoupleSection() {
           badgeLabel="The Groom"
           name={groom.name}
           lineage={`${groom.title} ${groom.fatherName}`}
+          roseSide="left"
+          reducedMotion={!!prefersReducedMotion}
           delay={0.05}
         />
 
@@ -201,6 +313,8 @@ export function CoupleSection() {
           badgeLabel="The Bride"
           name={bride.name}
           lineage={`${bride.title} ${bride.fatherName}`}
+          roseSide="right"
+          reducedMotion={!!prefersReducedMotion}
           delay={0.12}
         />
       </div>
