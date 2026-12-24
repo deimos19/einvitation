@@ -30,9 +30,8 @@ export const weddingConfig = {
   },
 
   invitation: {
-    eyebrow: "A Special Invitation Awaits You",
-    message:
-      "With love and gratitude, we invite you to be part of our special day.",
+    eyebrow: "💍✨Ajmal weds Sajna✨💍",
+    message: "you are lovingly invited to join us on our special day❤️",
     heroLabel: "Wedding",
     heroDateText: "17th January 2027",
     heroTagline: "An Invitation to Love, Faith & Blessings",

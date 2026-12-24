@@ -7,12 +7,14 @@ import { weddingConfig } from "../config/weddingConfig";
  */
 export function ShareInvitation() {
   const [copied, setCopied] = useState(false);
-  const { groom, bride } = weddingConfig;
+  const { share } = weddingConfig;
 
   const shareUrl =
     typeof window !== "undefined" ? window.location.href : "";
 
-  const shareText = `Assalamu Alaikum! You are warmly invited to the Nikah & Walima of ${groom.name} & ${bride.name}. Open the invitation here: ${shareUrl}`;
+  const shareText = `${share?.title || "💍✨Ajmal weds Sajna✨💍"}\n${
+    share?.description || "you are lovingly invited to join us on our special day❤️"
+  }\n${shareUrl}`;
 
   const whatsappShareUrl = `https://wa.me/?text=${encodeURIComponent(
     shareText
