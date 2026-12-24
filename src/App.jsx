@@ -9,6 +9,7 @@ import { OurStorySection } from "./components/OurStorySection";
 import { WhenWhereSection } from "./components/WhenWhereSection";
 import { ClosingCaption } from "./components/ClosingCaption";
 import { MusicPlayer } from "./components/MusicPlayer";
+import { TouchPetals } from "./components/TouchPetals";
 
 export function App() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
@@ -126,10 +127,13 @@ export function App() {
         </main>
 
         {isEnvelopeOpen && (
-          <MusicPlayer
-            isPlaying={isMusicPlaying}
-            onTogglePlay={handleToggleMusic}
-          />
+          <>
+            <TouchPetals />
+            <MusicPlayer
+              isPlaying={isMusicPlaying}
+              onTogglePlay={handleToggleMusic}
+            />
+          </>
         )}
       </motion.div>
 
