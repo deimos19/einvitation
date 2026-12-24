@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ivory: #F5EFE2;
-  --color-ivory-light: #FAF6ED;
+  --color-ivory: #F6EFE2;
+  --color-ivory-light: #FAF5EA;
   --color-ivory-deep: #EAE0CC;
   --color-champagne: #D7C4A0;
   --color-gold: #B08D57;
   --color-gold-light: #CBAE7B;
   --color-gold-dark: #8A6B3B;
-  --color-burgundy: #7B263A;
-  --color-burgundy-dark: #5C1A29;
-  --color-burgundy-light: #94344B;
+  --color-burgundy: #7A111B;
+  --color-burgundy-dark: #560911;
+  --color-burgundy-light: #9E1C28;
   --color-walnut: #56352F;
   --color-espresso: #302321;
-  --color-emerald: #273C32;
+  --color-emerald: #7A111B;
 
   --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -62,6 +62,21 @@
 .envelope-emboss-pattern {
   background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B08D57' stroke-width='0.55' stroke-opacity='0.18'%3E%3Cpath d='M32 4 L40 24 L60 32 L40 40 L32 60 L24 40 L4 32 L24 24 Z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 64px 64px;
+}
+
+/* Royal Crimson foil text effect */
+.crimson-foil-text {
+  background: linear-gradient(
+    135deg,
+    #560911 0%,
+    #7A111B 35%,
+    #A21B28 55%,
+    #7A111B 78%,
+    #4E080F 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Antique gold foil text effect */

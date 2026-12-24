@@ -235,7 +235,7 @@ export function EnvelopeIntro({ onUserTapOpen, onStartReveal, onOpenComplete }) 
           <button
             type="button"
             onClick={handleSkip}
-            className="absolute right-4 top-4 z-40 rounded-full border border-[#B08D57]/40 bg-[#FAF6ED]/75 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#56352F]/80 backdrop-blur-sm transition hover:border-[#3E4E2B] hover:text-[#3E4E2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+            className="absolute right-4 top-4 z-40 rounded-full border border-[#7A111B]/35 bg-[#FAF5EA]/80 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-[#7A111B] backdrop-blur-sm transition hover:bg-[#7A111B] hover:text-[#F6EFE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
           >
             Skip
           </button>

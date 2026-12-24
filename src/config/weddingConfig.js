@@ -163,18 +163,18 @@ export const weddingConfig = {
 
   music: {
     enabled: true,
-    title: "Reunited",
+    title: "Mangal Rang From Ramayana",
     artist: "Wedding Theme",
-    url: "./audio/Reunited (mp3cut.net).mp3.mpeg",
+    url: "./audio/Mangal Rang From Ramayana (mp3cut.net).mp3.mpeg",
   },
 
   theme: {
-    primary: "#F5EFE2", // Ivory
+    primary: "#F6EFE2", // Ivory
     champagne: "#D7C4A0", // Champagne
     accent: "#B08D57", // Antique Gold
-    secondary: "#7B263A", // Burgundy
+    secondary: "#7A111B", // Royal Crimson Red
     walnut: "#56352F", // Deep Walnut
     espresso: "#302321", // Espresso
-    emerald: "#273C32", // Emerald Accent
+    emerald: "#7A111B", // Crimson Accent
   },
 };

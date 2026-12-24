@@ -70,15 +70,15 @@ export function EventCountdown({
             >
               <path
                 d="M 4 106 L 4 24 Q 4 17 12 16 Q 36 14 55 3 Q 74 14 98 16 Q 106 17 106 24 L 106 106 Q 106 112 100 112 L 10 112 Q 4 112 4 106 Z"
-                fill="#FAF6ED"
+                fill="#FAF5EA"
                 fillOpacity="0.92"
-                stroke="#B08D57"
-                strokeOpacity="0.7"
+                stroke="#7A111B"
+                strokeOpacity="0.58"
                 strokeWidth="1.35"
               />
             </svg>
 
-            <span className="relative z-10 font-serif text-2xl sm:text-[36px] font-semibold tabular-nums text-[#7B263A] leading-none">
+            <span className="relative z-10 font-serif text-2xl sm:text-[36px] font-semibold tabular-nums text-[#7A111B] leading-none">
               {String(unit.value).padStart(2, "0")}
             </span>
             <span className="relative z-10 mt-1.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.18em] text-[#56352F]">

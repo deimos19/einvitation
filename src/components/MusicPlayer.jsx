@@ -62,13 +62,13 @@ export function MusicPlayer({
         onClick={handleClick}
         aria-label={isPlaying ? "Pause background music" : "Play background music"}
         aria-pressed={isPlaying}
-        className="group flex items-center gap-2.5 rounded-full border border-[#B08D57]/65 bg-[#FAF6ED]/95 px-4 py-2 text-xs font-medium text-[#302321] backdrop-blur-md transition-all hover:border-[#3E4E2B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+        className="group flex items-center gap-2.5 rounded-full border border-[#7A111B]/45 bg-[#FAF5EA]/95 px-4 py-2 text-xs font-medium text-[#302321] backdrop-blur-md transition-all hover:border-[#7A111B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
       >
         <span
           className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
             isPlaying
-              ? "bg-[#3E4E2B] text-[#F5EFE2]"
-              : "bg-[#B08D57]/15 text-[#7B263A]"
+              ? "bg-[#7A111B] text-[#F6EFE2]"
+              : "bg-[#7A111B]/12 text-[#7A111B]"
           }`}
         >
           {isPlaying ? (

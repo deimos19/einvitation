@@ -3,13 +3,12 @@ import { motion, useReducedMotion } from "framer-motion";
 import { weddingConfig } from "../config/weddingConfig";
 
 /**
- * Hero Section featuring the wide Islamic floral mihrab arch frame
- * with corner-only gold borders and scaled-up minimal wording:
- * - "Wedding" (script)
- * - "Ajmal Rasheed"
- * - "&"
- * - "Sajna Sajeer"
+ * Hero Section featuring the Royal Crimson & Warm Ivory floral mihrab arch frame:
+ * - Centered crimson Thuluth Bismillah calligraphy inside top cartouche
+ * - "Wedding" (script, clear of hanging lanterns)
+ * - "AJMAL RASHEED" / "&" / "SAJNA SAJEER"
  * - "17th January 2027"
+ * - Subtle crimson rose petals drifting from top to bottom fade
  */
 export function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -17,18 +16,18 @@ export function HeroSection() {
 
   const petals = useMemo(
     () => [
-      { id: 1, left: "12%", size: 11, sway: 18, rotStart: -15, rotDelta: 140, duration: 9.5, delay: 0.2, tone: "#F5C6CE" },
-      { id: 2, left: "24%", size: 13, sway: -22, rotStart: 20, rotDelta: -165, duration: 11.2, delay: 2.1, tone: "#F8D7DD" },
-      { id: 3, left: "36%", size: 10, sway: 15, rotStart: 45, rotDelta: 180, duration: 10.4, delay: 4.3, tone: "#EEB7C2" },
-      { id: 4, left: "48%", size: 12, sway: -16, rotStart: -30, rotDelta: 150, duration: 12.0, delay: 1.0, tone: "#F6CCD4" },
-      { id: 5, left: "61%", size: 11, sway: 20, rotStart: 10, rotDelta: -145, duration: 9.8, delay: 5.6, tone: "#F8D7DD" },
-      { id: 6, left: "73%", size: 14, sway: -19, rotStart: -40, rotDelta: 170, duration: 11.6, delay: 3.2, tone: "#F3C0C9" },
-      { id: 7, left: "86%", size: 10, sway: -14, rotStart: 25, rotDelta: -155, duration: 10.1, delay: 0.8, tone: "#F7D2D9" },
-      { id: 8, left: "18%", size: 12, sway: 24, rotStart: 60, rotDelta: -175, duration: 12.6, delay: 6.4, tone: "#F5C6CE" },
-      { id: 9, left: "42%", size: 9, sway: -12, rotStart: -10, rotDelta: 130, duration: 9.2, delay: 7.5, tone: "#F9DFE4" },
-      { id: 10, left: "56%", size: 13, sway: 17, rotStart: 35, rotDelta: -160, duration: 10.9, delay: 2.8, tone: "#EEB7C2" },
-      { id: 11, left: "68%", size: 10, sway: -20, rotStart: -25, rotDelta: 145, duration: 11.8, delay: 8.1, tone: "#F6CCD4" },
-      { id: 12, left: "81%", size: 12, sway: 15, rotStart: 15, rotDelta: 165, duration: 10.5, delay: 4.9, tone: "#F8D7DD" },
+      { id: 1, left: "12%", size: 11, sway: 18, rotStart: -15, rotDelta: 140, duration: 9.5, delay: 0.2, tone: "#B82937" },
+      { id: 2, left: "24%", size: 13, sway: -22, rotStart: 20, rotDelta: -165, duration: 11.2, delay: 2.1, tone: "#9A1825" },
+      { id: 3, left: "36%", size: 10, sway: 15, rotStart: 45, rotDelta: 180, duration: 10.4, delay: 4.3, tone: "#C9404E" },
+      { id: 4, left: "48%", size: 12, sway: -16, rotStart: -30, rotDelta: 150, duration: 12.0, delay: 1.0, tone: "#A8202E" },
+      { id: 5, left: "61%", size: 11, sway: 20, rotStart: 10, rotDelta: -145, duration: 9.8, delay: 5.6, tone: "#B82937" },
+      { id: 6, left: "73%", size: 14, sway: -19, rotStart: -40, rotDelta: 170, duration: 11.6, delay: 3.2, tone: "#8B131F" },
+      { id: 7, left: "86%", size: 10, sway: -14, rotStart: 25, rotDelta: -155, duration: 10.1, delay: 0.8, tone: "#C9404E" },
+      { id: 8, left: "18%", size: 12, sway: 24, rotStart: 60, rotDelta: -175, duration: 12.6, delay: 6.4, tone: "#A8202E" },
+      { id: 9, left: "42%", size: 9, sway: -12, rotStart: -10, rotDelta: 130, duration: 9.2, delay: 7.5, tone: "#D25562" },
+      { id: 10, left: "56%", size: 13, sway: 17, rotStart: 35, rotDelta: -160, duration: 10.9, delay: 2.8, tone: "#9A1825" },
+      { id: 11, left: "68%", size: 10, sway: -20, rotStart: -25, rotDelta: 145, duration: 11.8, delay: 8.1, tone: "#B82937" },
+      { id: 12, left: "81%", size: 12, sway: 15, rotStart: 15, rotDelta: 165, duration: 10.5, delay: 4.9, tone: "#A8202E" },
     ],
     []
   );
@@ -37,12 +36,12 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Wedding Invitation Hero"
-      className="relative w-full overflow-hidden bg-[#F5EFE2] select-none"
+      className="relative w-full overflow-hidden bg-[#F6EFE2] select-none"
     >
       <div className="relative w-full aspect-[9/16]">
         <img
           src="./images/hero-arch-frame.jpg"
-          alt="Wide Islamic floral mihrab arch with corner gold borders and hanging brass lanterns"
+          alt="Royal crimson floral Islamic mihrab arch with hanging brass lanterns"
           className="h-full w-full object-cover object-center pointer-events-none"
         />
 
@@ -50,10 +49,10 @@ export function HeroSection() {
         {!prefersReducedMotion && (
           <div aria-hidden="true" className="pointer-events-none absolute inset-0">
             {[
-              { left: "26%", top: "46%" },
-              { left: "32.5%", top: "42.5%" },
-              { left: "67.5%", top: "42.5%" },
-              { left: "74%", top: "46%" },
+              { left: "26.5%", top: "45.5%" },
+              { left: "33.5%", top: "41%" },
+              { left: "66.5%", top: "41%" },
+              { left: "73.5%", top: "45.5%" },
             ].map((pos, idx) => (
               <motion.span
                 key={idx}
@@ -70,7 +69,7 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* Falling Light-Pink Rose Petals (fade smoothly at bottom) */}
+        {/* Falling Crimson Rose Petals (fade smoothly at bottom) */}
         {!prefersReducedMotion && (
           <div
             aria-hidden="true"
@@ -85,7 +84,7 @@ export function HeroSection() {
                   top: ["-6%", "96%"],
                   x: [0, petal.sway, -petal.sway * 0.55, petal.sway * 0.35],
                   rotate: [petal.rotStart, petal.rotStart + petal.rotDelta],
-                  opacity: [0, 0.82, 0.78, 0.42, 0],
+                  opacity: [0, 0.78, 0.74, 0.4, 0],
                 }}
                 transition={{
                   duration: petal.duration,
@@ -99,17 +98,17 @@ export function HeroSection() {
                 <svg
                   viewBox="0 0 20 24"
                   fill="none"
-                  className="h-full w-full drop-shadow-[0_1px_2px_rgba(123,38,58,0.12)]"
+                  className="h-full w-full drop-shadow-[0_1px_2px_rgba(90,9,18,0.18)]"
                 >
                   <path
                     d="M10 1 C15 3, 19 8, 18 14 C17 19, 13 23, 9.5 23 C6 23, 2 19, 2 13 C2 7, 6 3, 10 1 Z"
                     fill={petal.tone}
-                    fillOpacity="0.9"
+                    fillOpacity="0.88"
                   />
                   <path
                     d="M10 3 C12 7, 13 13, 10 21"
-                    stroke="#FFFFFF"
-                    strokeOpacity="0.45"
+                    stroke="#F6EFE2"
+                    strokeOpacity="0.32"
                     strokeWidth="0.9"
                     strokeLinecap="round"
                   />
@@ -119,57 +118,57 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* Top Cartouche: Centered Thuluth Bismillah Calligraphy inside measured cartouche bounds */}
+        {/* Top Cartouche: Centered Thuluth Bismillah Calligraphy in Royal Crimson */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute left-[29.5%] right-[29.5%] top-[9.8%] h-[9.8%] z-20 flex items-center justify-center"
+          className="absolute left-[29%] right-[29%] top-[8.8%] h-[10.4%] z-20 flex items-center justify-center"
         >
           <img
             src="./images/bismillah-calligraphy.png"
             alt="Bismillahir Rahmanir Rahim"
-            className="max-h-[82%] max-w-[88%] h-auto w-auto object-contain drop-shadow-[0_1px_0_rgba(255,255,255,0.6)]"
+            className="max-h-[82%] max-w-[88%] h-auto w-auto object-contain"
           />
         </motion.div>
 
-        {/* Wide Center Arch Minimal Wording */}
+        {/* Center Arch Minimal Wording (clear of all 4 lanterns & arch edges) */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
-          className="absolute inset-x-0 top-[41.5%] bottom-[11.5%] z-20 flex flex-col items-center justify-between text-center px-4"
+          className="absolute inset-x-0 top-[44.5%] bottom-[13.5%] z-20 flex flex-col items-center justify-between text-center px-6"
         >
-          {/* Top Label: Wedding in Calligraphic Script */}
-          <p className="mt-2 sm:mt-3 font-script text-[36px] sm:text-[48px] font-normal tracking-[0.03em] leading-none text-[#56352F]">
+          {/* Top Label: Wedding in Script (clear of hanging lanterns) */}
+          <p className="font-script text-[36px] sm:text-[46px] font-normal tracking-[0.02em] leading-none text-[#7A111B]">
             {invitation.heroLabel || "Wedding"}
           </p>
 
           {/* Center Couple Names */}
-          <div className="flex flex-col items-center w-full max-w-[82%] my-auto">
-            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] gold-foil-text text-[clamp(1.5rem,6.3vw,2.6rem)] leading-tight whitespace-nowrap drop-shadow-[0_1px_1px_rgba(138,107,59,0.18)]">
+          <div className="flex flex-col items-center w-full max-w-[74%] my-auto">
+            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] crimson-foil-text text-[clamp(1.32rem,5.2vw,2.15rem)] leading-tight whitespace-nowrap">
               {groom.heroName || groom.name}
             </h1>
 
-            {/* Ornamental Gold Flourish + Ampersand */}
+            {/* Ornamental Crimson Flourish + Ampersand */}
             <div
-              className="my-2.5 sm:my-3.5 flex items-center justify-center gap-3.5"
+              className="my-2 sm:my-3 flex items-center justify-center gap-3"
               aria-hidden="true"
             >
-              <svg width="48" height="14" viewBox="0 0 38 12" fill="none">
+              <svg width="44" height="14" viewBox="0 0 38 12" fill="none">
                 <path
                   d="M36 6 C28 6, 25 2, 18 2 C12 2, 10 8, 4 7 C2 6.5, 1 5, 2 4"
-                  stroke="#B08D57"
-                  strokeWidth="1"
+                  stroke="#7A111B"
+                  strokeWidth="1.05"
                   strokeLinecap="round"
                 />
-                <circle cx="19" cy="6" r="1.2" fill="#B08D57" />
+                <circle cx="19" cy="6" r="1.2" fill="#7A111B" />
               </svg>
-              <span className="font-serif text-[28px] sm:text-[36px] font-semibold gold-foil-text leading-none">
+              <span className="font-serif text-[26px] sm:text-[34px] font-semibold crimson-foil-text leading-none">
                 &amp;
               </span>
               <svg
-                width="48"
+                width="44"
                 height="14"
                 viewBox="0 0 38 12"
                 fill="none"
@@ -177,37 +176,37 @@ export function HeroSection() {
               >
                 <path
                   d="M36 6 C28 6, 25 2, 18 2 C12 2, 10 8, 4 7 C2 6.5, 1 5, 2 4"
-                  stroke="#B08D57"
-                  strokeWidth="1"
+                  stroke="#7A111B"
+                  strokeWidth="1.05"
                   strokeLinecap="round"
                 />
-                <circle cx="19" cy="6" r="1.2" fill="#B08D57" />
+                <circle cx="19" cy="6" r="1.2" fill="#7A111B" />
               </svg>
             </div>
 
-            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] gold-foil-text text-[clamp(1.5rem,6.3vw,2.6rem)] leading-tight whitespace-nowrap drop-shadow-[0_1px_1px_rgba(138,107,59,0.18)]">
+            <h1 className="font-serif uppercase font-semibold tracking-[0.04em] crimson-foil-text text-[clamp(1.32rem,5.2vw,2.15rem)] leading-tight whitespace-nowrap">
               {bride.heroName || bride.name}
             </h1>
           </div>
 
           {/* Bottom Date at Save-The-Date Position */}
-          <div className="flex flex-col items-center w-full max-w-[82%]">
+          <div className="flex flex-col items-center w-full max-w-[76%]">
             <div
-              className="mb-4 flex items-center justify-center gap-3 w-48 sm:w-56"
+              className="mb-3.5 flex items-center justify-center gap-3 w-44 sm:w-52"
               aria-hidden="true"
             >
-              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#B08D57]/75" />
-              <svg width="24" height="12" viewBox="0 0 24 12" fill="none">
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#7A111B]/65" />
+              <svg width="20" height="10" viewBox="0 0 24 12" fill="none">
                 <path
-                  d="M12 1 L14.5 6 L12 11 L9.5 6 Z"
-                  fill="#B08D57"
-                  fillOpacity="0.8"
+                  d="M12 1 L15 6 L12 11 L9 6 Z"
+                  fill="#7A111B"
+                  fillOpacity="0.88"
                 />
               </svg>
-              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#B08D57]/75" />
+              <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#7A111B]/65" />
             </div>
 
-            <p className="font-serif text-[21px] sm:text-[26px] font-semibold tracking-[0.06em] text-[#9A7438]">
+            <p className="font-serif text-[20px] sm:text-[24px] font-semibold tracking-[0.05em] text-[#7A111B]">
               {invitation.heroDateText || "17th January 2027"}
             </p>
           </div>

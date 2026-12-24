@@ -15,10 +15,10 @@ import { DustReveal } from "./DustReveal";
 import { OrnamentalDivider, CornerArabesque } from "./Ornaments";
 
 /**
- * When & Where Section:
- * Features a matching scenic Islamic courtyard & Kerala palm backdrop,
- * a 2-option status navbar ("Wedding" first, "Reception" second), and a frosted
- * parchment card that fades & materializes via golden dust when switching events.
+ * Royal Crimson When & Where Section:
+ * - Ample top spacing keeps heading clearly below the top mashrabiya arch
+ * - 2-option status navbar ("Wedding" first, "Reception" second)
+ * - Frosted parchment card with crimson arch tab & dust-to-text event transitions
  */
 export function WhenWhereSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -106,9 +106,9 @@ export function WhenWhereSection() {
     <section
       id="when-where"
       aria-label="When and Where"
-      className="relative overflow-hidden py-16 sm:py-20 px-5 sm:px-8"
+      className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 px-5 sm:px-8"
     >
-      {/* Matching Scenic Islamic Courtyard & Kerala Palm Background */}
+      {/* Matching Scenic Crimson Islamic Courtyard & Palm Background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -119,29 +119,28 @@ export function WhenWhereSection() {
           loading="lazy"
           className="h-full w-full object-cover object-center opacity-95"
         />
-        {/* Top & bottom seamless parchment blends */}
-        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F5EFE2] via-[#F5EFE2]/70 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F5EFE2] via-[#F5EFE2]/80 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F6EFE2] via-[#F6EFE2]/70 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F6EFE2] via-[#F6EFE2]/80 to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[490px]">
-        {/* Section Heading */}
+      <div className="relative z-20 mx-auto max-w-[490px]">
+        {/* Section Heading (completely visible & clear of top arch) */}
         <DustReveal className="text-center mb-8">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#7B263A]">
+          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#7A111B]">
             Event Details
           </p>
-          <h2 className="mt-2 font-script text-[48px] sm:text-[58px] font-normal leading-none gold-foil-text">
+          <h2 className="mt-2 font-script text-[48px] sm:text-[58px] font-normal leading-tight crimson-foil-text">
             When &amp; Where
           </h2>
-          <OrnamentalDivider className="mt-4 mb-0" />
+          <OrnamentalDivider variant="burgundy" className="mt-4 mb-0" />
         </DustReveal>
 
         {/* Status Navbar: Wedding (first) & Reception (second) */}
-        <DustReveal className="mb-8 flex justify-center">
+        <DustReveal className="mb-9 flex justify-center">
           <div
             role="tablist"
             aria-label="Select Wedding or Reception event"
-            className="inline-flex items-center rounded-full border border-[#B08D57]/70 bg-[#FAF6ED]/90 p-1.5 backdrop-blur-sm"
+            className="inline-flex items-center rounded-full border border-[#7A111B]/45 bg-[#FAF5EA]/90 p-1.5 backdrop-blur-sm"
           >
             {tabs.map((tab) => {
               const isSelected = tab.id === activeEvent.id;
@@ -154,8 +153,8 @@ export function WhenWhereSection() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative rounded-full px-7 py-2.5 text-xs font-semibold uppercase tracking-[0.22em] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57] ${
                     isSelected
-                      ? "text-[#F5EFE2]"
-                      : "text-[#56352F] hover:text-[#7B263A]"
+                      ? "text-[#F6EFE2]"
+                      : "text-[#56352F] hover:text-[#7A111B]"
                   }`}
                 >
                   {isSelected && (
@@ -166,7 +165,7 @@ export function WhenWhereSection() {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 360, damping: 30 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#3E4E2B]"
+                      className="absolute inset-0 rounded-full bg-[#7A111B]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -176,29 +175,29 @@ export function WhenWhereSection() {
           </div>
         </DustReveal>
 
-        {/* Frosted Parchment Event Card with Olive Arch Crest & Dust Transition */}
+        {/* Frosted Parchment Event Card with Crimson Arch Crest */}
         <DustReveal delay={0.08}>
-          <div className="relative pt-4">
-            <div className="relative rounded-2xl border-[1.5px] border-[#B08D57]/85 bg-[#FBF7EE]/88 px-6 pt-12 pb-9 sm:px-8 sm:pt-14 sm:pb-10 text-center backdrop-blur-[4px]">
-              <div className="pointer-events-none absolute inset-1.5 rounded-[12px] border border-[#B08D57]/25" />
+          <div className="relative pt-5">
+            <div className="relative rounded-2xl border-[1.5px] border-[#7A111B]/60 bg-[#FAF5EA]/90 px-6 pt-14 pb-9 sm:px-8 sm:pt-16 sm:pb-10 text-center backdrop-blur-[4px]">
+              <div className="pointer-events-none absolute inset-1.5 rounded-[12px] border border-[#B08D57]/30" />
               <CornerArabesque
                 position="top-left"
-                className="absolute top-3 left-3 opacity-65"
+                className="absolute top-3 left-3 opacity-60"
               />
               <CornerArabesque
                 position="top-right"
-                className="absolute top-3 right-3 opacity-65"
+                className="absolute top-3 right-3 opacity-60"
               />
               <CornerArabesque
                 position="bottom-left"
-                className="absolute bottom-3 left-3 opacity-65"
+                className="absolute bottom-3 left-3 opacity-60"
               />
               <CornerArabesque
                 position="bottom-right"
-                className="absolute bottom-3 right-3 opacity-65"
+                className="absolute bottom-3 right-3 opacity-60"
               />
 
-              {/* Top Olive-Green Arch Tab matching CoupleSection */}
+              {/* Top Royal Crimson Arch Tab */}
               <div className="absolute left-1/2 -top-4 -translate-x-1/2 z-20 flex items-center justify-center w-[210px] sm:w-[235px] h-[38px]">
                 <svg
                   viewBox="0 0 240 42"
@@ -208,17 +207,17 @@ export function WhenWhereSection() {
                 >
                   <path
                     d="M 6 22 Q 26 22 44 13 Q 82 3 120 2 Q 158 3 196 13 Q 214 22 234 22 Q 222 39 198 40 L 42 40 Q 18 39 6 22 Z"
-                    fill="#3E4E2B"
-                    stroke="#B08D57"
+                    fill="#7A111B"
+                    stroke="#C29B59"
                     strokeWidth="1.5"
                   />
                 </svg>
                 <div className="relative z-10 flex items-center justify-center gap-2 pt-1">
-                  <span className="h-[1px] w-3.5 bg-[#D7C4A0]/70" />
-                  <span className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.24em] text-[#F5EFE2]">
+                  <span className="h-[1px] w-3.5 bg-[#D7C4A0]/75" />
+                  <span className="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.24em] text-[#F6EFE2]">
                     {activeEvent.archTag}
                   </span>
-                  <span className="h-[1px] w-3.5 bg-[#D7C4A0]/70" />
+                  <span className="h-[1px] w-3.5 bg-[#D7C4A0]/75" />
                 </div>
               </div>
 
@@ -244,7 +243,6 @@ export function WhenWhereSection() {
                   }}
                   className="relative z-10"
                 >
-                  {/* Bursting Golden Dust Motes on Tab Switch */}
                   {!prefersReducedMotion && (
                     <motion.div
                       aria-hidden="true"
@@ -268,8 +266,7 @@ export function WhenWhereSection() {
                     </motion.div>
                   )}
 
-                  {/* Event Subtitle Badge */}
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#B08D57]/45 bg-[#3E4E2B]/10 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#3E4E2B]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7A111B]/25 bg-[#7A111B]/8 px-4 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7A111B]">
                     <Sparkles className="h-3 w-3 text-[#B08D57]" />
                     {activeEvent.badge}
                   </span>
@@ -278,9 +275,8 @@ export function WhenWhereSection() {
                     {activeEvent.title}
                   </h3>
 
-                  {/* Highlighted Date & Time */}
-                  <div className="mt-6 border-y border-[#B08D57]/35 py-5 space-y-2">
-                    <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-[#7B263A]">
+                  <div className="mt-6 border-y border-[#7A111B]/25 py-5 space-y-2">
+                    <div className="flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-[#7A111B]">
                       <Calendar className="h-3.5 w-3.5" />
                       <span>{formatted.dayName}</span>
                     </div>
@@ -291,7 +287,7 @@ export function WhenWhereSection() {
                     </p>
 
                     {activeEvent.hijriDate && (
-                      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#3E4E2B]">
+                      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#7A111B]">
                         {activeEvent.hijriDate}
                       </p>
                     )}
@@ -302,10 +298,9 @@ export function WhenWhereSection() {
                     </div>
                   </div>
 
-                  {/* Venue & Address */}
                   <div className="mt-6 space-y-1.5">
                     <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9A7438]">
-                      <MapPin className="h-3.5 w-3.5" />
+                      <MapPin className="h-3.5 w-3.5 text-[#7A111B]" />
                       <span>Venue</span>
                     </div>
                     <p className="font-serif text-xl sm:text-2xl font-semibold text-[#302321]">
@@ -324,9 +319,8 @@ export function WhenWhereSection() {
                     )}
                   </div>
 
-                  {/* Locally Generated Venue QR Code */}
                   <div className="mt-6 flex flex-col items-center">
-                    <div className="rounded-lg border border-[#B08D57]/55 bg-white p-2.5">
+                    <div className="rounded-lg border border-[#7A111B]/35 bg-white p-2.5">
                       <QRCodeSVG
                         value={activeEvent.mapsUrl}
                         size={112}
@@ -341,13 +335,12 @@ export function WhenWhereSection() {
                     </span>
                   </div>
 
-                  {/* Action Buttons */}
                   <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a
                       href={activeEvent.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#3E4E2B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F5EFE2] transition-colors hover:bg-[#2F3C20] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#C29B59] bg-[#7A111B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6EFE2] transition-colors hover:bg-[#5D0C14] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
                     >
                       <Navigation className="h-3.5 w-3.5" />
                       Get Directions
@@ -356,7 +349,7 @@ export function WhenWhereSection() {
                     <button
                       type="button"
                       onClick={handleSaveCalendar}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#B08D57] bg-[#FAF6ED]/60 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#302321] transition-colors hover:bg-[#B08D57] hover:text-[#FAF6ED] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-[#7A111B]/55 bg-[#FAF5EA]/70 px-5 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#7A111B] transition-colors hover:bg-[#7A111B] hover:text-[#F6EFE2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
                     >
                       <CalendarPlus className="h-3.5 w-3.5" />
                       Save Date (.ics)

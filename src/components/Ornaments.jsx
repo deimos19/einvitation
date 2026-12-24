@@ -5,7 +5,7 @@ import React from "react";
  */
 
 export function OrnamentalDivider({ className = "", variant = "gold" }) {
-  const strokeColor = variant === "burgundy" ? "#7B263A" : "#B08D57";
+  const strokeColor = variant === "burgundy" ? "#7A111B" : "#B08D57";
 
   return (
     <div
