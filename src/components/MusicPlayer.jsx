@@ -1,22 +1,30 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Volume2, VolumeX, Music } from "lucide-react";
+import { Volume2, VolumeX, MapPin } from "lucide-react";
 import { weddingConfig } from "../config/weddingConfig";
 
 /**
- * Floating background music control.
- * Supports controlled playback state from App.jsx (started on Tap to Open)
- * or standalone playback if used independently.
+ * Floating bottom-right utility pill:
+ * - Left: Speaker icon (toggles background audio play/pause)
+ * - Right: Location pin icon (redirects to the venue on Google Maps)
  */
 export function MusicPlayer({
   isPlaying: controlledIsPlaying,
   onTogglePlay,
 }) {
-  const { music } = weddingConfig;
+  const { music, nikah } = weddingConfig;
   const [internalPlaying, setInternalPlaying] = useState(false);
   const audioRef = useRef(null);
 
-  const isControlled = typeof controlledIsPlaying === "boolean" && typeof onTogglePlay === "function";
+  const isControlled =
+    typeof controlledIsPlaying === "boolean" &&
+    typeof onTogglePlay === "function";
   const isPlaying = isControlled ? controlledIsPlaying : internalPlaying;
+
+  const mapsUrl =
+    nikah?.mapsUrl ||
+    `https://maps.google.com/?q=${encodeURIComponent(
+      `${nikah?.venue || ""} ${nikah?.city || ""}`
+    )}`;
 
   useEffect(() => {
     return () => {
@@ -28,7 +36,7 @@ export function MusicPlayer({
 
   if (!music?.enabled) return null;
 
-  const handleClick = async () => {
+  const handleAudioClick = async () => {
     if (isControlled) {
       onTogglePlay();
       return;
@@ -57,31 +65,45 @@ export function MusicPlayer({
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40">
-      <button
-        type="button"
-        onClick={handleClick}
-        aria-label={isPlaying ? "Pause background music" : "Play background music"}
-        aria-pressed={isPlaying}
-        className="group flex items-center gap-2.5 rounded-full border border-[#7A111B]/45 bg-[#FAF5EA]/95 px-4 py-2 text-xs font-medium text-[#302321] backdrop-blur-md transition-all hover:border-[#7A111B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
-      >
-        <span
-          className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
+      <div className="flex items-center gap-2 rounded-full border border-[#B08D57]/75 bg-[#FAF5EA]/95 p-1.5 backdrop-blur-md shadow-[0_6px_18px_-6px_rgba(48,35,33,0.22)]">
+        {/* Speaker Audio Toggle */}
+        <button
+          type="button"
+          onClick={handleAudioClick}
+          aria-label={isPlaying ? "Mute or pause background audio" : "Play background audio"}
+          aria-pressed={isPlaying}
+          title={isPlaying ? "Pause Audio" : "Play Audio"}
+          className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57] ${
             isPlaying
               ? "bg-[#7A111B] text-[#F6EFE2]"
-              : "bg-[#7A111B]/12 text-[#7A111B]"
+              : "bg-[#7A111B]/12 text-[#7A111B] hover:bg-[#7A111B]/20"
           }`}
         >
           {isPlaying ? (
-            <Volume2 className="h-3.5 w-3.5" />
+            <Volume2 className="h-4 w-4" />
           ) : (
-            <VolumeX className="h-3.5 w-3.5" />
+            <VolumeX className="h-4 w-4" />
           )}
-        </span>
-        <span className="hidden sm:inline tracking-[0.14em] uppercase text-[10px] font-semibold">
-          {isPlaying ? "Pause Audio" : "Play Audio"}
-        </span>
-        <Music className="h-3.5 w-3.5 text-[#B08D57] sm:hidden" />
-      </button>
+        </button>
+
+        {/* Vertical Gold Divider */}
+        <span
+          aria-hidden="true"
+          className="h-5 w-[1px] bg-[#B08D57]/45"
+        />
+
+        {/* Location Pin Redirect to Google Maps */}
+        <a
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${nikah?.venue || "venue"} location in Google Maps`}
+          title="Open Venue in Maps"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-[#9A7438] transition-colors hover:bg-[#7A111B]/10 hover:text-[#7A111B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B08D57]"
+        >
+          <MapPin className="h-4 w-4" />
+        </a>
+      </div>
     </div>
   );
 }
